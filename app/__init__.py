@@ -1,0 +1,1 @@
+"""SecWatch for OPNsense — application package (flat layout)."""

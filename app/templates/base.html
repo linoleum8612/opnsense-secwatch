@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SecWatch for OPNsense{% endblock %}</title>
+  <!-- Inline favicon (§15): stops the browser's /favicon.ico 404. CSP img-src allows data:. -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%231d4ed8' d='M8 0l6 2v5c0 4-2.5 7-6 9C4.5 14 2 11 2 7V2z'/%3E%3C/svg%3E">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+  <style>
+    /* Keyboard focus is always visible (buttons, links, incident summary rows). */
+    a:focus-visible, button:focus-visible, summary:focus-visible,
+    input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
+      outline: 2px solid #1d4ed8;
+      outline-offset: 2px;
+    }
+    .htmx-indicator { opacity: 0; }
+    .htmx-request .htmx-indicator, .htmx-request.htmx-indicator { opacity: 1; }
+    /* Expand/collapse affordance: whole headline row clickable, chevron
+       rotates when open — pure CSS via details[open], reusable on any page. */
+    summary { cursor: pointer; }
+    summary:has(.chevron) { list-style: none; }
+    summary:has(.chevron)::-webkit-details-marker { display: none; }
+    details > summary .chevron { transition: transform 0.15s ease; }
+    details[open] > summary .chevron { transform: rotate(90deg); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4">
+      <span class="font-semibold text-slate-900">SecWatch for OPNsense</span>
+      <nav class="flex flex-wrap gap-4 text-sm">
+        <a href="/" class="hover:text-blue-700 hover:underline">Dashboard</a>
+        <a href="/incidents" class="hover:text-blue-700 hover:underline">Incidents</a>
+        <a href="/audit" class="hover:text-blue-700 hover:underline">Audit</a>
+        <a href="/exposure" class="hover:text-blue-700 hover:underline">Exposure</a>
+        <a href="/hosts" class="hover:text-blue-700 hover:underline">Hosts</a>
+        <a href="/settings" class="hover:text-blue-700 hover:underline">Settings</a>
+      </nav>
+      <div class="ml-auto flex flex-wrap items-center gap-2 text-xs">
+        {% if llm_mode != "live" %}
+        <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-400 font-semibold">LLM: {{ llm_mode }} — mock responses, not live</span>
+        {% endif %}
+        {% if monitor.running %}
+        <span class="inline-flex items-center gap-1 text-slate-600"><span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span>monitor running</span>
+        {% else %}
+        <span class="inline-flex items-center gap-1 text-slate-500" title="{{ monitor.disabled_reason or monitor.last_error or '' }}"><span class="w-2 h-2 rounded-full bg-gray-400 inline-block"></span>monitor stopped</span>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main class="max-w-6xl mx-auto px-4 py-4 space-y-4">
+    <!-- Filled out-of-band by /partials/status (3 s poll): the §1 budget banner
+         appears when the LLM cap is hit and disappears when back under it. -->
+    <div id="budget-banner" aria-live="polite"></div>
+    <div hx-get="/partials/status" hx-trigger="load, every 3s" hx-swap="innerHTML"
+         aria-live="polite"></div>
+    {% block content %}{% endblock %}
+  </main>
+  <div id="toasts" aria-live="polite" role="status"
+       class="fixed bottom-4 right-4 z-50 space-y-2 w-80 max-w-[calc(100vw-2rem)]"></div>
+  <script>
+    const openIds = new Set();
+    const closedIds = new Set();
+    document.addEventListener('htmx:beforeSwap', (e) => {
+      for (const d of e.target.querySelectorAll('details[data-id]')) {
+        if (d.open) {
+          openIds.add(d.dataset.id);
+          closedIds.delete(d.dataset.id);
+        } else {
+          openIds.delete(d.dataset.id);
+          closedIds.add(d.dataset.id);
+        }
+      }
+    });
+    document.addEventListener('htmx:afterSwap', (e) => {
+      for (const d of e.target.querySelectorAll('details[data-id]')) {
+        if (openIds.has(d.dataset.id)) d.open = true;
+        else if (closedIds.has(d.dataset.id)) d.open = false;
+      }
+      for (const t of e.target.querySelectorAll('.toast')) {
+        setTimeout(() => t.remove(), 6000);
+      }
+    });
+  </script>
+</body>
+</html>

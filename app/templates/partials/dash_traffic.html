@@ -1,0 +1,118 @@
+<section id="dash-traffic-card" hx-get="/partials/dashboard/traffic" hx-trigger="every 5s"
+         hx-swap="outerHTML"
+         class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+  <h2 class="font-semibold text-slate-900">Traffic <span class="text-sm font-normal text-slate-500">(this session)</span></h2>
+  {% if monitor.state == "running" and (monitor.windows_processed >= 5 or traffic.window_count >= 5) and traffic.passed_total == 0 %}
+  <p class="rounded border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+    No passed traffic has been logged in this session. Enable logging on your pass rules to detect abuse of exposed services and LAN behaviour (Setup §5).
+    <a href="/settings#connection-check" class="underline font-medium">Connection check</a>
+  </p>
+  {% endif %}
+  {% if traffic.has_windows %}
+  <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-700">
+    <p>Passed: <span class="font-semibold text-slate-900">{{ traffic.passed_total }}</span></p>
+    {% if traffic.has_zones %}
+    <p>Blocked: <span class="font-semibold text-slate-900">{{ traffic.blocked_total }}</span>
+      <span class="text-slate-600">(WAN {{ traffic.blocked_wan }} — not alerted, LAN {{ traffic.blocked_lan }})</span></p>
+    {% else %}
+    <p>Blocked: <span class="font-semibold text-slate-900">{{ traffic.blocked_total }}</span></p>
+    {% endif %}
+  </div>
+  <div>
+    <p class="text-xs text-slate-500 mb-1">Blocked events per window ({{ traffic.blocked_total }} total)</p>
+    {# Pure inline SVG sparkline — coordinates come from dashboard.sparkline_points. #}
+    <svg viewBox="0 0 200 40" preserveAspectRatio="none" role="img"
+         aria-label="Blocked events per window" class="w-full h-10">
+      <polyline fill="none" stroke="#1d4ed8" stroke-width="2" points="{{ traffic.spark_points }}"/>
+    </svg>
+  </div>
+  {% if traffic.has_zones %}
+  <div class="space-y-3">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">LAN / other blocked</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div>
+          <p class="text-xs text-slate-500 mb-1">Top blocked sources</p>
+          {% if traffic.lan_sources %}
+          <ul class="space-y-0.5">
+            {% for row in traffic.lan_sources %}
+            <li class="flex justify-between gap-2"><span class="font-mono text-xs break-all">{{ row.src }}</span>
+              <span class="text-slate-600">{{ row.blocks }}</span></li>
+            {% endfor %}
+          </ul>
+          {% else %}<p class="text-slate-500 text-xs">none</p>{% endif %}
+        </div>
+        <div>
+          <p class="text-xs text-slate-500 mb-1">Top targeted ports</p>
+          {% if traffic.lan_ports %}
+          <ul class="space-y-0.5">
+            {% for row in traffic.lan_ports %}
+            <li class="flex justify-between gap-2"><span class="font-mono text-xs">{{ row.port }}</span>
+              <span class="text-slate-600">{{ row.blocks }}</span></li>
+            {% endfor %}
+          </ul>
+          {% else %}<p class="text-slate-500 text-xs">none</p>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">WAN noise (not alerted)</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+        <div>
+          <p class="text-xs text-slate-500 mb-1">Top blocked sources</p>
+          {% if traffic.wan_sources %}
+          <ul class="space-y-0.5">
+            {% for row in traffic.wan_sources %}
+            <li class="flex justify-between gap-2"><span class="font-mono text-xs break-all">{{ row.src }}</span>
+              <span class="text-slate-600">{{ row.blocks }}</span></li>
+            {% endfor %}
+          </ul>
+          {% else %}<p class="text-slate-500 text-xs">none</p>{% endif %}
+        </div>
+        <div>
+          <p class="text-xs text-slate-500 mb-1">Top targeted ports</p>
+          {% if traffic.wan_ports %}
+          <ul class="space-y-0.5">
+            {% for row in traffic.wan_ports %}
+            <li class="flex justify-between gap-2"><span class="font-mono text-xs">{{ row.port }}</span>
+              <span class="text-slate-600">{{ row.blocks }}</span></li>
+            {% endfor %}
+          </ul>
+          {% else %}<p class="text-slate-500 text-xs">none</p>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Top blocked sources</p>
+      {% if traffic.top_sources %}
+      <ul class="space-y-0.5">
+        {% for row in traffic.top_sources %}
+        <li class="flex justify-between gap-2"><span class="font-mono text-xs break-all">{{ row.src }}</span>
+          <span class="text-slate-600">{{ row.blocks }}</span></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="text-slate-500 text-xs">none</p>{% endif %}
+    </div>
+    <div>
+      <p class="text-xs uppercase tracking-wide text-slate-500 mb-1">Top targeted ports</p>
+      {% if traffic.top_ports %}
+      <ul class="space-y-0.5">
+        {% for row in traffic.top_ports %}
+        <li class="flex justify-between gap-2"><span class="font-mono text-xs">{{ row.port }}</span>
+          <span class="text-slate-600">{{ row.blocks }}</span></li>
+        {% endfor %}
+      </ul>
+      {% else %}<p class="text-slate-500 text-xs">none</p>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+  {% else %}
+  <p class="text-sm text-slate-500">No windows recorded in this session yet.</p>
+  {% endif %}
+  <p class="text-xs text-slate-500">Windows: {{ traffic.status_counts.quiet }} quiet ·
+    {{ traffic.status_counts.evaluated }} evaluated ·
+    {{ traffic.status_counts.skipped_budget }} skipped for budget</p>
+</section>

@@ -1,0 +1,19 @@
+{
+  "cache_tokens": 0,
+  "cache_tokens_total": 0,
+  "input_tokens": 22,
+  "input_tokens_total": 149,
+  "live": {
+    "active_requests": 0,
+    "estimated_tokens_per_second": 0.0
+  },
+  "output_tokens": 42,
+  "output_tokens_total": 300,
+  "prompt_tokens": 22,
+  "prompt_tokens_total": 149,
+  "request_count_total": 4,
+  "routing_decisions_total": 0,
+  "routing_switches_total": 0,
+  "time_to_first_token": null,
+  "tokens_per_second": null
+}

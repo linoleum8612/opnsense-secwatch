@@ -1,0 +1,41 @@
+{# Status-aware empty state: "nothing happened" vs "nothing works" must never
+   look the same. Rendered by /partials/incidents when the feed is empty. #}
+{% if filters_active %}
+<p class="text-sm text-slate-500 bg-white border border-slate-200 rounded-lg px-4 py-3">
+  No incidents{% if severity %} with severity {{ severity }}{% endif %}{% if not include_benign %} (benign hidden){% endif %}.
+</p>
+{% endif %}
+
+{% if monitor.last_error_class or not monitor.running %}
+<section class="bg-amber-50 border border-amber-300 rounded-lg p-4 space-y-2">
+  <h2 class="text-lg font-semibold text-amber-900">Nothing is being monitored yet</h2>
+  {% if monitor.last_error_class %}
+  <p class="text-sm text-amber-900">The monitor's last error was
+    <span class="font-mono font-semibold">{{ monitor.last_error_class }}</span> — it is retrying with backoff.</p>
+  {% elif monitor.disabled_reason %}
+  <p class="text-sm text-amber-900">Monitor cannot start: {{ monitor.disabled_reason }}.</p>
+  {% else %}
+  <p class="text-sm text-amber-900">Monitoring is stopped — press
+    <span class="font-semibold">Start monitoring</span> on the
+    <a href="/" class="font-semibold underline">Dashboard</a>.</p>
+  {% endif %}
+  <p class="text-sm text-amber-900">An empty list here does not mean your network is quiet.
+    Run the read-only <a href="/settings#connection-check" class="font-semibold underline">Settings → Connection check</a>
+    to see which OPNsense privileges, credentials and models are missing.</p>
+</section>
+
+{% else %}
+<section class="bg-white border border-slate-200 rounded-lg p-4 space-y-2">
+  <h2 class="text-lg font-semibold text-slate-900">Monitoring is running — all quiet</h2>
+  <p class="text-sm text-slate-600">{{ monitor.windows_processed }} windows evaluated,
+    last window {{ monitor.last_window_at|reltime }}{% if not include_benign %} (benign hidden){% endif %}.</p>
+  {% if not monitor.baseline_ready %}
+  <p class="text-sm text-slate-600">Learning baseline:
+    <span class="font-semibold">{{ monitor.baseline_windows }}/{{ monitor.baseline_cold_start }}</span>
+    windows — block-count anomaly detection switches on once the baseline is warm.</p>
+  {% endif %}
+  <p class="text-xs text-slate-500">Only flagged activity becomes an incident; quiet windows cost no tokens.
+    See the <a href="/settings#connection-check" class="underline">Connection check</a>
+    if you expected traffic to be logged.</p>
+</section>
+{% endif %}

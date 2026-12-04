@@ -1,0 +1,11 @@
+{% if hosts_card.enabled %}
+<section id="dash-hosts-card" hx-get="/partials/dashboard/hosts" hx-trigger="every 5s"
+         hx-swap="outerHTML"
+         class="bg-white border border-slate-200 rounded-lg px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-sm">
+  <a href="/hosts" class="text-slate-800 hover:text-blue-700 hover:underline font-medium">Hosts: {{ hosts_card.total }} known, {{ hosts_card.new_24h }} new in the last 24 h, {{ hosts_card.learning }} learning</a>
+  <a href="/hosts" class="text-blue-700 underline text-sm">View hosts</a>
+</section>
+{% else %}
+<div id="dash-hosts-card" hx-get="/partials/dashboard/hosts" hx-trigger="every 5s"
+     hx-swap="outerHTML" class="hidden"></div>
+{% endif %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — SecWatch for OPNsense{% endblock %}
+{% block content %}
+<h1 class="text-xl font-semibold text-slate-900">Dashboard</h1>
+{# Mobile-first: one column below sm, two from lg. Cards poll themselves
+   every 5 s (partials swap outerHTML); the page is never reloaded. #}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
+  <div class="lg:col-span-2">
+    {% include "partials/monitor_card.html" %}
+  </div>
+  {% include "partials/dash_incidents.html" %}
+  {% include "partials/dash_traffic.html" %}
+  {% include "partials/dash_audit.html" %}
+  {% include "partials/dash_health.html" %}
+  <div class="lg:col-span-2">
+    {% include "partials/dash_hosts.html" %}
+  </div>
+</div>
+{# Run audit posts to the existing audit route; its result lands here and the
+   hidden history slot absorbs the out-of-band refresh it also emits. #}
+<div id="audit-run-result"></div>
+<div id="audit-history" class="hidden"></div>
+{% endblock %}

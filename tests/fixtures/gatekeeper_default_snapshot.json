@@ -1,0 +1,818 @@
+{
+  "candidates": [
+    {
+      "count": 20,
+      "digest": {
+        "auth_bursts": [],
+        "flags": [
+          "block_count_anomaly",
+          "outbound_lan_block_spike",
+          "port_scan"
+        ],
+        "flows": [
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1000,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1001,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1002,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1003,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1004,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1005,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1006,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1007,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1008,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1009,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1010,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1011,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1012,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1013,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1014,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1015,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1016,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1017,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1018,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          },
+          {
+            "action": "block",
+            "count": 1,
+            "dport": 1019,
+            "dst": "10.10.50.10",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.50",
+            "src_host": null,
+            "src_zone": "LAN"
+          }
+        ],
+        "notes": [],
+        "outbound_lan_blocks": 20,
+        "per_src": [
+          {
+            "blocks": 20,
+            "passes": 0,
+            "src": "192.168.1.50",
+            "unique_dst_ips": 1,
+            "unique_dst_ports": 20,
+            "zone": "LAN"
+          }
+        ],
+        "samples": [],
+        "totals": {
+          "baseline_block_count_mean": 10.0,
+          "baseline_block_count_std": 0.0,
+          "block": 48,
+          "block_count_delta": 38.0,
+          "block_rate": 0.6666666666666666,
+          "pass": 24
+        },
+        "window": {
+          "end": "2026-12-01T09:01:00",
+          "mode": "window",
+          "seconds": 60.0,
+          "start": "2026-12-01T09:00:00"
+        }
+      },
+      "flags": [
+        "block_count_anomaly",
+        "outbound_lan_block_spike",
+        "port_scan"
+      ],
+      "samples": [
+        "2026-12-01T09:05:38 em1 block tcp 192.168.1.50:47697->10.10.50.10:1000 rule=Default deny / state violation rule"
+      ],
+      "signature": "a871a18f5818500b89fb8a9352d4ebf1db089a01",
+      "src": "192.168.1.50",
+      "zone": "LAN"
+    },
+    {
+      "count": 4,
+      "digest": {
+        "auth_bursts": [],
+        "flags": [
+          "risky_egress"
+        ],
+        "flows": [
+          {
+            "action": "pass",
+            "count": 4,
+            "dport": 445,
+            "dst": "10.10.50.20",
+            "dst_zone": "WAN",
+            "iface": "em1",
+            "proto": "tcp",
+            "src": "192.168.1.60",
+            "src_host": null,
+            "src_zone": "LAN"
+          }
+        ],
+        "notes": [],
+        "outbound_lan_blocks": 0,
+        "per_src": [
+          {
+            "blocks": 0,
+            "passes": 4,
+            "src": "192.168.1.60",
+            "unique_dst_ips": 1,
+            "unique_dst_ports": 1,
+            "zone": "LAN"
+          }
+        ],
+        "samples": [],
+        "totals": {
+          "baseline_block_count_mean": 10.0,
+          "baseline_block_count_std": 0.0,
+          "block": 48,
+          "block_count_delta": 38.0,
+          "block_rate": 0.6666666666666666,
+          "pass": 24
+        },
+        "window": {
+          "end": "2026-12-01T09:01:00",
+          "mode": "window",
+          "seconds": 60.0,
+          "start": "2026-12-01T09:00:00"
+        }
+      },
+      "flags": [
+        "risky_egress"
+      ],
+      "samples": [
+        "2026-12-01T09:05:38 em1 pass tcp 192.168.1.60:47697->10.10.50.20:445 rule=Default deny / state violation rule"
+      ],
+      "signature": "a4300643535bf72b5147989460cc60dce4b736d9",
+      "src": "192.168.1.60",
+      "zone": "LAN"
+    },
+    {
+      "count": 20,
+      "digest": {
+        "auth_bursts": [
+          {
+            "action": "pass",
+            "count": 20,
+            "dport": 22,
+            "dst": "10.10.100.67",
+            "src": "10.10.9.8"
+          }
+        ],
+        "flags": [
+          "auth_burst"
+        ],
+        "flows": [
+          {
+            "action": "pass",
+            "count": 20,
+            "dport": 22,
+            "dst": "10.10.100.67",
+            "dst_zone": "WAN",
+            "iface": "em0",
+            "proto": "tcp",
+            "src": "10.10.9.8",
+            "src_host": null,
+            "src_zone": "WAN"
+          }
+        ],
+        "notes": [],
+        "outbound_lan_blocks": 0,
+        "per_src": [
+          {
+            "blocks": 0,
+            "passes": 20,
+            "src": "10.10.9.8",
+            "unique_dst_ips": 1,
+            "unique_dst_ports": 1,
+            "zone": "WAN"
+          }
+        ],
+        "samples": [],
+        "totals": {
+          "baseline_block_count_mean": 10.0,
+          "baseline_block_count_std": 0.0,
+          "block": 48,
+          "block_count_delta": 38.0,
+          "block_rate": 0.6666666666666666,
+          "pass": 24
+        },
+        "window": {
+          "end": "2026-12-01T09:01:00",
+          "mode": "window",
+          "seconds": 60.0,
+          "start": "2026-12-01T09:00:00"
+        }
+      },
+      "flags": [
+        "auth_burst"
+      ],
+      "samples": [
+        "2026-12-01T09:05:38 em0 pass tcp 10.10.9.8:47697->10.10.100.67:22 rule=Default deny / state violation rule"
+      ],
+      "signature": "9d8ef407ca7f09d2c0865be8325882b22865540c",
+      "src": "10.10.9.8",
+      "zone": "WAN"
+    }
+  ],
+  "digest": {
+    "auth_bursts": [
+      {
+        "action": "pass",
+        "count": 20,
+        "dport": 22,
+        "dst": "10.10.100.67",
+        "src": "10.10.9.8"
+      }
+    ],
+    "flags": [
+      "auth_burst",
+      "block_count_anomaly",
+      "outbound_lan_block_spike",
+      "port_scan",
+      "risky_egress"
+    ],
+    "flows": [
+      {
+        "action": "pass",
+        "count": 20,
+        "dport": 22,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.8",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "pass",
+        "count": 4,
+        "dport": 445,
+        "dst": "10.10.50.20",
+        "dst_zone": "WAN",
+        "iface": "em1",
+        "proto": "tcp",
+        "src": "192.168.1.60",
+        "src_host": null,
+        "src_zone": "LAN"
+      },
+      {
+        "action": "block",
+        "count": 3,
+        "dport": 8080,
+        "dst": "10.10.50.30",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.7",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3000,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3001,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3002,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3003,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3004,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3005,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3006,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3007,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3008,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3009,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3010,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3011,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3012,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3013,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3014,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3015,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3016,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3017,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3018,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3019,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3020,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "block",
+        "count": 1,
+        "dport": 3021,
+        "dst": "10.10.100.67",
+        "dst_zone": "WAN",
+        "iface": "em0",
+        "proto": "tcp",
+        "src": "10.10.9.9",
+        "src_host": null,
+        "src_zone": "WAN"
+      },
+      {
+        "action": "",
+        "count": 23,
+        "dport": null,
+        "dst": "",
+        "dst_zone": "UNKNOWN",
+        "iface": "",
+        "proto": "",
+        "src": "other",
+        "src_host": null,
+        "src_zone": "UNKNOWN"
+      }
+    ],
+    "notes": [],
+    "outbound_lan_blocks": 20,
+    "per_src": [
+      {
+        "blocks": 3,
+        "passes": 0,
+        "src": "10.10.9.7",
+        "unique_dst_ips": 1,
+        "unique_dst_ports": 1,
+        "zone": "WAN"
+      },
+      {
+        "blocks": 0,
+        "passes": 20,
+        "src": "10.10.9.8",
+        "unique_dst_ips": 1,
+        "unique_dst_ports": 1,
+        "zone": "WAN"
+      },
+      {
+        "blocks": 25,
+        "passes": 0,
+        "src": "10.10.9.9",
+        "unique_dst_ips": 1,
+        "unique_dst_ports": 25,
+        "zone": "WAN"
+      },
+      {
+        "blocks": 20,
+        "passes": 0,
+        "src": "192.168.1.50",
+        "unique_dst_ips": 1,
+        "unique_dst_ports": 20,
+        "zone": "LAN"
+      },
+      {
+        "blocks": 0,
+        "passes": 4,
+        "src": "192.168.1.60",
+        "unique_dst_ips": 1,
+        "unique_dst_ports": 1,
+        "zone": "LAN"
+      }
+    ],
+    "samples": [
+      "2026-12-01T09:05:38 em1 block tcp 192.168.1.50:47697->10.10.50.10:1000 rule=Default deny / state violation rule",
+      "2026-12-01T09:05:38 em1 pass tcp 192.168.1.60:47697->10.10.50.20:445 rule=Default deny / state violation rule",
+      "2026-12-01T09:05:38 em0 block tcp 10.10.9.9:47697->10.10.100.67:3000 rule=Default deny / state violation rule",
+      "2026-12-01T09:05:38 em0 pass tcp 10.10.9.8:47697->10.10.100.67:22 rule=Default deny / state violation rule",
+      "2026-12-01T09:05:38 em0 block tcp 10.10.9.7:47697->10.10.50.30:8080 rule=Default deny / state violation rule"
+    ],
+    "totals": {
+      "baseline_block_count_mean": 10.0,
+      "baseline_block_count_std": 0.0,
+      "block": 48,
+      "block_count_delta": 38.0,
+      "block_rate": 0.6666666666666666,
+      "pass": 24
+    },
+    "window": {
+      "end": "2026-12-01T09:01:00",
+      "mode": "window",
+      "seconds": 60.0,
+      "start": "2026-12-01T09:00:00"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Exposure — SecWatch{% endblock %}
+{% block content %}
+<div class="space-y-4">
+  <div>
+    <h1 class="text-xl font-semibold text-slate-900">Exposure</h1>
+    <p class="text-sm text-slate-600">What the firewall is allowing from outside and how much each rule is actually used.</p>
+  </div>
+  {% include "partials/exposure.html" %}
+</div>
+{% endblock %}

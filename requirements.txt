@@ -1,0 +1,32 @@
+# Runtime dependencies — EXACT pins, verified in the python:3.12-slim image
+# (ARCHITECTURE §14 "reproducible builds"). pyproject.toml keeps loose lower
+# bounds for library-style installs; this file is what Docker and CI install.
+#
+# To regenerate after a deliberate upgrade:
+#   docker run --rm python:3.12-slim sh -c \
+#     "pip install --no-cache-dir -q fastapi uvicorn jinja2 httpx pydantic \
+#      pydantic-settings python-multipart && pip freeze"
+# then verify: pip install -r requirements.txt -r requirements-dev.txt
+#              LLM_MODE=mock pytest -q
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+click==8.5.1
+fastapi==0.165.0
+h11==0.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.20
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+opentelemetry-api==1.45.3
+pydantic==2.14.4
+pydantic-settings==2.16.3
+pydantic_core==2.50.5
+python-dotenv==1.2.4
+python-multipart==0.0.34
+starlette==1.10.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+uvicorn==0.55.0

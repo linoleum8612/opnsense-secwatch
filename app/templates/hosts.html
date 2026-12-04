@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Hosts — SecWatch{% endblock %}
+{% block content %}
+<div class="space-y-4">
+  <div>
+    <h1 class="text-xl font-semibold text-slate-900">Hosts</h1>
+    <p class="text-sm text-slate-600">Devices SecWatch has seen on your network, from the ARP table and firewall logs.</p>
+  </div>
+  {% include "partials/hosts.html" %}
+</div>
+{% endblock %}

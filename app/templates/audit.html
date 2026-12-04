@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Audit — SecWatch for OPNsense{% endblock %}
+{% block content %}
+<h1 class="text-xl font-semibold text-slate-900">Audit</h1>
+<p class="text-sm text-slate-600">Review your OPNsense configuration. A full audit checks every
+  settings group on its own; a change audit reviews what changed since your last audit.</p>
+{% include "partials/audit_run.html" %}
+<div id="audit-result">
+  {% if audit_running or has_latest %}
+  {% include "partials/audit_result.html" %}
+  {% else %}
+  <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-1 text-sm">
+    <h2 class="font-semibold text-slate-900">Run your first audit</h2>
+    <p class="text-slate-600">It pulls <code>config.xml</code> read-only, scrubs secrets, and shows
+      findings with manual fix steps.</p>
+    <p class="text-xs text-slate-500">Nothing is sent to a model but an allowlisted summary, and
+      nothing on the firewall is changed. If the download fails, run the
+      <a href="/settings#connection-check" class="underline">Settings → Connection check</a>.</p>
+  </section>
+  {% endif %}
+</div>
+<div id="audit-diff"></div>
+{% include "partials/audit_history.html" %}
+{% endblock %}

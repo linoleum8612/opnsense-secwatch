@@ -1,0 +1,56 @@
+name: opnsense-secwatch
+# Compose v2 (>= 2.24, `docker compose`). Topology A: Lemonade on
+# the same Docker host (host.docker.internal). Topology B (separate LAN host):
+# set LEMONADE_BASE_URL + LEMONADE_API_KEY in .env — extra_hosts is harmless.
+#
+# SECURITY: the web UI has NO authentication. The published port binds to
+# loopback by default; set BIND_ADDR=0.0.0.0 only on a trusted LAN (see README).
+services:
+  secwatch:
+    build: .
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${PORT:-8080}:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - secwatch-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - "no-new-privileges:true"
+    restart: unless-stopped
+    # PID 1 reaping + a real grace period for the monitor/LLM shutdown path.
+    init: true
+    stop_grace_period: 20s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Mandatory connection settings; optional overrides go in .env (see docs/CONFIGURATION.md).
+      OPNSENSE_BASE_URL: "${OPNSENSE_BASE_URL:?set OPNSENSE_BASE_URL in .env}"
+      OPNSENSE_API_KEY: "${OPNSENSE_API_KEY:?set OPNSENSE_API_KEY in .env}"
+      OPNSENSE_API_SECRET: "${OPNSENSE_API_SECRET:?set OPNSENSE_API_SECRET in .env}"
+      LEMONADE_BASE_URL: "${LEMONADE_BASE_URL:-http://host.docker.internal:13305/api/v1}"
+      LEMONADE_API_KEY: "${LEMONADE_API_KEY:-}"
+      DISCORD_WEBHOOK_URL: "${DISCORD_WEBHOOK_URL:-}"
+
+volumes:
+  secwatch-data:

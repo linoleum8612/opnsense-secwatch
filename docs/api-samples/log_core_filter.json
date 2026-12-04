@@ -1,0 +1,160 @@
+{
+ "filters": "",
+ "rows": [
+  {
+   "timestamp": "2026-12-01T09:05:38",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 1,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,9791,0,DF,17,udp,116,10.10.100.87,10.10.50.10,47697,13305,96"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:36",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 2,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,33262,0,DF,17,udp,63,10.10.50.16,10.10.255.255,45531,15600,43"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:36",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 3,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,9623,0,DF,17,udp,116,10.10.100.87,10.10.50.10,47697,13305,96"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:36",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 4,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,5609,0,DF,17,udp,63,10.10.50.12,10.10.255.255,32996,15600,43"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:36",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 5,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,9174,0,none,17,udp,68,10.10.100.130,10.10.255.255,57621,57621,48"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:34",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 6,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,9342,0,DF,17,udp,116,10.10.100.87,10.10.50.10,47697,13305,96"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:33",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 7,
+   "line": " 73,,,01ede7d10d9fba9a1888071470568369,em0,match,pass,out,4,0xb8,,64,7751,0,none,17,udp,76,10.10.100.67,172.235.60.8,123,123,56"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:32",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 8,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,9036,0,DF,17,udp,116,10.10.100.87,10.10.50.10,47697,13305,96"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:31",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 9,
+   "line": " 72,,,f2da8583358110ca6d350e31d4086a82,em1,match,pass,in,4,0x0,,64,49794,0,DF,6,tcp,60,192.168.1.196,192.168.1.1,51158,443,0,S,1134705635,,64240,,mss;sackOK;TS;nop;wscale"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:30",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 10,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,32051,0,DF,17,udp,63,10.10.50.16,10.10.255.255,33473,15600,43"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:30",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 11,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,8808,0,DF,17,udp,116,10.10.100.87,10.10.50.10,47697,13305,96"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:30",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 12,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,4328,0,DF,17,udp,63,10.10.50.12,10.10.255.255,58732,15600,43"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:28",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 13,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,8620,0,DF,17,udp,116,10.10.100.87,10.10.50.10,47697,13305,96"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:26",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 14,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,8500,0,DF,17,udp,116,10.10.100.87,10.10.50.10,47697,13305,96"
+  },
+  {
+   "timestamp": "2026-12-01T09:05:24",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 16,
+   "severity": "Informational",
+   "process_name": "filterlog",
+   "pid": "74271",
+   "rnum": 15,
+   "line": " 5,,,ecd3a310894625657c6591b80daa956a,em0,match,block,in,4,0x0,,64,31712,0,DF,17,udp,63,10.10.50.16,10.10.255.255,41612,15600,43"
+  }
+ ],
+ "total_rows": 16,
+ "origin": "filter",
+ "rowCount": 15,
+ "total": 16,
+ "current": 1
+}

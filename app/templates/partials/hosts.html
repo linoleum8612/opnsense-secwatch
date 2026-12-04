@@ -1,0 +1,157 @@
+{% import "_macros.html" as m %}
+{% set state_cls = {
+  "new": "bg-amber-100 text-amber-900 border-amber-300",
+  "learning": "bg-blue-100 text-blue-800 border-blue-300",
+  "ready": "bg-emerald-100 text-emerald-800 border-emerald-300",
+  "quiet": "bg-slate-100 text-slate-700 border-slate-300"
+} %}
+<section id="hosts-panel"
+         class="space-y-4"
+         {% if monitor.running %}hx-get="/partials/hosts?zone={{ filter_zone }}&amp;state={{ filter_state }}&amp;q={{ filter_q }}" hx-trigger="every 15s" hx-swap="outerHTML"{% endif %}>
+  <div class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        {{ m.chip("Total: " ~ summary.total) }}
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border bg-amber-100 text-amber-900 border-amber-300">New (24 h): {{ summary.new_24h }}</span>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border bg-blue-100 text-blue-800 border-blue-300">Learning: {{ summary.learning }}</span>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border bg-slate-100 text-slate-700 border-slate-300">Quiet (7 d): {{ summary.quiet_7d }}</span>
+      </div>
+      <p class="text-xs text-slate-600">
+        Learning period:
+        {% if host_learning_hours > 0 %}
+        <span class="font-semibold text-slate-800">{{ host_learning_hours }} h</span>
+        {% else %}
+        <span class="font-semibold text-slate-800">off (0 h)</span>
+        {% endif %}
+      </p>
+    </div>
+
+    <form method="get" action="/hosts"
+          hx-get="/partials/hosts"
+          hx-target="#hosts-panel"
+          hx-swap="outerHTML"
+          class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-sm">
+      <label class="flex flex-col gap-1 text-xs text-slate-600">Zone
+        <select name="zone" class="border border-slate-300 rounded px-2 py-1.5 bg-white text-sm text-slate-900">
+          <option value="">All zones</option>
+          {% for z in zones %}
+          <option value="{{ z }}" {% if filter_zone == z %}selected{% endif %}>{{ z }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="flex flex-col gap-1 text-xs text-slate-600">State
+        <select name="state" class="border border-slate-300 rounded px-2 py-1.5 bg-white text-sm text-slate-900">
+          <option value="">All states</option>
+          {% for s in ["new", "learning", "ready", "quiet"] %}
+          <option value="{{ s }}" {% if filter_state == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label class="flex flex-col gap-1 text-xs text-slate-600">Search
+        <input type="search" name="q" value="{{ filter_q }}" placeholder="IP, hostname, MAC, vendor"
+               class="border border-slate-300 rounded px-2 py-1.5 text-sm text-slate-900">
+      </label>
+      <div class="flex items-end gap-2">
+        <button type="submit" class="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">Filter</button>
+        {% if filter_zone or filter_state or filter_q %}
+        <a href="/hosts" class="px-2.5 py-1.5 rounded border border-slate-300 text-xs text-slate-700 hover:bg-slate-50">Reset</a>
+        {% endif %}
+      </div>
+    </form>
+  </div>
+
+  {% if not host_tracking %}
+  <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-lg px-4 py-3 text-sm">
+    Host tracking is disabled (<code>HOST_TRACKING=false</code>). Enable it in <a href="/settings" class="underline font-medium">Settings</a> to inventory internal devices.
+  </div>
+  {% elif not has_sessions and summary.total == 0 %}
+  <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-lg px-4 py-3 text-sm">
+    Monitoring has not run yet. Start monitoring on the <a href="/" class="underline font-medium">Dashboard</a> to discover devices on your network.
+  </div>
+  {% elif summary.total == 0 %}
+  <div class="bg-slate-50 border border-slate-200 text-slate-700 rounded-lg px-4 py-3 text-sm">
+    No internal devices recorded yet. Devices appear after the first monitoring window closes from the ARP table or firewall logs.
+  </div>
+  {% elif not hosts %}
+  <div class="bg-slate-50 border border-slate-200 text-slate-700 rounded-lg px-4 py-3 text-sm">
+    No devices match the current filters.
+  </div>
+  {% else %}
+  <div class="space-y-3">
+    {% for h in hosts %}
+    <details data-id="host-{{ h.ip }}" class="bg-white border border-slate-200 rounded-lg">
+      <summary class="p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex items-start gap-2 min-w-0">
+          <span class="mt-1">{{ m.chevron() }}</span>
+          <div class="min-w-0 space-y-0.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-medium text-sm text-slate-900 break-words">{{ h.hostname or h.ip }}</span>
+              {% if h.hostname %}
+              <span class="font-mono text-xs text-slate-600 break-all">{{ h.ip }}</span>
+              {% endif %}
+            </div>
+            <p class="text-xs text-slate-600 break-words">
+              <span class="font-mono">{{ h.mac or "MAC unknown" }}</span>{% if h.vendor %} · {{ h.vendor }}{% endif %}
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs pl-5 sm:pl-0">
+          {{ m.chip(h.zone or "UNKNOWN") }}
+          <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border {{ state_cls.get(h.state, state_cls['ready']) }}"
+                title="{% if h.learning_until > now %}Behaviour flags wait: learning until {{ h.learning_until|dt }}{% if h.needs_windows > 0 %} and {{ h.needs_windows }} more observed window{{ 's' if h.needs_windows != 1 }}{% endif %}{% elif h.needs_windows > 0 %}Behaviour flags wait: needs {{ h.needs_windows }} more observed window{{ 's' if h.needs_windows != 1 }}{% else %}Behaviour flags active{% endif %}">{{ h.state }}</span>
+          <span class="text-slate-600" title="{{ h.first_seen|dt }}">first {{ h.first_seen|reltime }}</span>
+          <span class="text-slate-600" title="{{ h.last_seen|dt }}">last {{ h.last_seen|reltime }}</span>
+          {{ m.chip(h.first_source) }}
+        </div>
+      </summary>
+      <div class="px-4 pb-3 pt-2 border-t border-slate-100 text-xs text-slate-700 space-y-1.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <div><span class="text-slate-500">First source:</span> <span class="font-medium text-slate-900">{{ h.first_source }}</span></div>
+          <div><span class="text-slate-500">Seen windows:</span> <span class="font-medium text-slate-900">{{ h.seen_windows }}</span></div>
+          <div>
+            <span class="text-slate-500">Learning until:</span>
+            <span class="font-medium text-slate-900">{% if h.learning_until > h.first_seen %}{{ h.learning_until|dt }}{% else %}none{% endif %}</span>
+          </div>
+        </div>
+        <div>
+          <span class="text-slate-500">Usual ports:</span>
+          {% if h.usual_ports %}
+          <span class="font-mono text-slate-700 break-words">{% for p in h.usual_ports %}{{ p.key }}&nbsp;({{ p.hits }}){% if not loop.last %}, {% endif %}{% endfor %}</span>
+          <span class="text-slate-500">· {{ h.known_ports }} known port{{ "s" if h.known_ports != 1 }}</span>
+          {% else %}
+          <span class="text-slate-500">none learned yet</span>
+          {% endif %}
+        </div>
+        <div>
+          <span class="text-slate-500">Recent flags:</span>
+          {% if h.recent_flags %}
+          <ul class="mt-1 space-y-0.5">
+            {% for f in h.recent_flags %}
+            <li class="break-words">
+              <a href="/incidents?open={{ f.id }}" class="text-blue-700 hover:underline">{{ f.title or ("incident " ~ f.id) }}</a>
+              <span class="text-slate-500">— {{ f.flags|join(", ") }} ({{ f.created_at|reltime }})</span>
+            </li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <span class="text-slate-500">none</span>
+          {% endif %}
+        </div>
+        <div>
+          <span class="text-slate-500">MAC history:</span>
+          {% if h.mac_history %}
+          <ul class="mt-1 space-y-0.5 font-mono text-xs text-slate-700">
+            {% for entry in h.mac_history %}
+            <li class="break-all">{{ entry.old_mac }} → {{ entry.new_mac }} <span class="font-sans text-slate-500">({{ entry.ts|reltime }})</span></li>
+            {% endfor %}
+          </ul>
+          {% else %}
+          <span class="text-slate-500">none</span>
+          {% endif %}
+        </div>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>

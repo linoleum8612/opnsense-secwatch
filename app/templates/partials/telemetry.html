@@ -1,0 +1,137 @@
+{% import "_macros.html" as m %}
+<div class="space-y-4">
+  {% if not reachable %}
+  <div class="bg-red-50 border border-red-300 text-red-800 rounded-lg px-4 py-3 text-sm">
+    <p class="font-semibold">Lemonade Server unreachable</p>
+    <p>Check that lemond is running and LEMONADE_BASE_URL is correct.</p>
+  </div>
+  {% endif %}
+
+  <div class="grid md:grid-cols-2 gap-4">
+    <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-2 text-sm">
+      <div class="flex items-center gap-2">
+        <h3 class="font-semibold text-slate-900">Lemonade connection</h3>
+        {% if reachable %}
+        <span class="px-2 py-0.5 rounded-full text-xs font-semibold border bg-green-100 text-green-800 border-green-300">reachable</span>
+        {% else %}
+        <span class="px-2 py-0.5 rounded-full text-xs font-semibold border bg-red-100 text-red-800 border-red-300">unreachable</span>
+        {% endif %}
+      </div>
+      <p>Version: {{ health.version or "n/a" }}</p>
+      {% set cpu = devices.cpu or {} %}
+      <p>CPU: {% if cpu %}{{ cpu.name or "unknown" }} ({{ cpu.cores if cpu.cores is not none else "?" }} cores){% else %}not reported{% endif %}</p>
+      {% if devices.amd_gpu %}
+      <p>AMD GPU: {% for gpu in devices.amd_gpu %}{{ gpu.name or gpu }}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+      {% else %}
+      <p class="text-slate-500">AMD GPU: not found</p>
+      {% endif %}
+      {% set npu = devices.amd_npu or {} %}
+      {% if npu.available %}
+      <p>AMD NPU: {{ npu.name or "available" }}</p>
+      {% else %}
+      <p class="text-slate-500">AMD NPU: {{ npu.error or "not found" }}</p>
+      {% endif %}
+      {% if devices.nvidia_gpu %}
+      {% for gpu in devices.nvidia_gpu %}
+      {% if gpu.available %}<p>NVIDIA GPU: {{ gpu.name or "available" }}</p>
+      {% else %}<p class="text-slate-500">NVIDIA GPU: {{ gpu.error or "not found" }}</p>{% endif %}
+      {% endfor %}
+      {% else %}
+      <p class="text-slate-500">NVIDIA GPU: not found</p>
+      {% endif %}
+      {% if providers %}
+      <div>
+        <p class="font-medium">Cloud providers</p>
+        <ul class="list-disc pl-5">
+          {% for p in providers %}
+          <li>{{ p.name }}: env var {% if p.env_var_set %}set{% else %}not set{% endif %}, {{ p.models_discovered if p.models_discovered is not none else 0 }} models discovered</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-2 text-sm">
+      <h3 class="font-semibold text-slate-900">Model aliases</h3>
+      <div class="overflow-x-auto">
+      <table class="w-full min-w-[20rem] text-sm">
+        <thead class="text-xs text-slate-500"><tr><th class="text-left px-1 py-1">Alias</th><th class="text-left px-1 py-1">Target model</th><th class="text-left px-1 py-1">Recipe</th></tr></thead>
+        <tbody>
+          {% for row in alias_rows %}
+          <tr class="border-t border-slate-200">
+            <td class="px-1 py-1 font-mono text-xs">{{ row.alias }}</td>
+            {% if row.entry %}
+            <td class="px-1 py-1 font-mono text-xs">{{ row.entry.target or "unknown" }}</td>
+            <td class="px-1 py-1">
+              {% if row.entry.recipe == "cloud" %}
+              <span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 border border-purple-300 text-xs">cloud</span>
+              {% else %}
+              <span class="px-1.5 py-0.5 rounded bg-green-100 text-green-800 border border-green-300 text-xs">{{ row.entry.recipe or "local" }}</span>
+              {% endif %}
+            </td>
+            {% else %}
+            <td class="px-1 py-1 text-amber-700" colspan="2">unresolved — alias not found on the server</td>
+            {% endif %}
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-2 text-sm">
+      <h3 class="font-semibold text-slate-900">Live stats (Lemonade /stats)</h3>
+      <p>Requests (total): {{ stats.request_count_total if stats.request_count_total is not none else "n/a" }}</p>
+      <p>Input tokens (total): {{ stats.input_tokens_total if stats.input_tokens_total is not none else "n/a" }}</p>
+      <p>Output tokens (total): {{ stats.output_tokens_total if stats.output_tokens_total is not none else "n/a" }}</p>
+      <p>Tokens/s:
+        {% if stats and stats.tokens_per_second is not none %}{{ stats.tokens_per_second }}{% else %}n/a (cloud){% endif %}
+      </p>
+    </section>
+
+    <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-2 text-sm">
+      <h3 class="font-semibold text-slate-900">Measured by this app (last hour)</h3>
+      {% if measured %}
+      <div class="overflow-x-auto">
+      {# §15: no forced min-width below sm — cells wrap instead of clipping. #}
+      <table class="w-full sm:min-w-[30rem] text-xs sm:text-sm">
+        <thead class="text-xs text-slate-500">
+          <tr><th class="text-left px-1 py-1">Alias</th><th class="text-right px-1 py-1">Calls</th>
+          <th class="text-right px-1 py-1">Avg latency</th><th class="text-right px-1 py-1">Avg tokens/s</th>
+          <th class="text-right px-1 py-1">Tokens (in/out)</th></tr>
+        </thead>
+        <tbody>
+          {% for model, u in measured.items() %}
+          <tr class="border-t border-slate-200">
+            <td class="px-1 py-1 font-mono text-xs">{{ model }}</td>
+            <td class="px-1 py-1 text-right">{{ u.calls }}</td>
+            <td class="px-1 py-1 text-right">{{ "%.0f"|format(u.avg_latency_ms or 0) }} ms</td>
+            <td class="px-1 py-1 text-right">{% if u.avg_tokens_per_sec is not none %}{{ "%.1f"|format(u.avg_tokens_per_sec) }}{% else %}n/a (cloud/mock){% endif %}</td>
+            <td class="px-1 py-1 text-right">{{ u.prompt_tokens or 0 }} / {{ u.completion_tokens or 0 }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+      <p class="text-xs text-slate-500">Mock calls are marked by ~0 ms latency and excluded from tokens/s.</p>
+      {% else %}
+      <p class="text-slate-500">No LLM calls recorded in the last hour.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3 text-sm">
+    <h3 class="font-semibold text-slate-900">Budgets</h3>
+    {% for bar in bars %}
+    <div>
+      <div class="flex justify-between text-xs text-slate-600">
+        <span>{{ bar.label }}</span>
+        <span>{{ bar.value if bar.value is not none else "n/a" }} / {{ bar.cap if bar.cap is not none else "n/a" }}</span>
+      </div>
+      <div class="h-2 bg-slate-200 rounded">
+        <div class="h-2 rounded {{ bar.color }}" style="width: {{ bar.width }}%"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+</div>

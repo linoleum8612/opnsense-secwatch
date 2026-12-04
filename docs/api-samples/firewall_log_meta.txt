@@ -1,0 +1,1 @@
+GET diagnostics/firewall/log returns up to 1000 entries (newest first); fixture trimmed to 25 of 1000.

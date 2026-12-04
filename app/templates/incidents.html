@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}Incidents — SecWatch for OPNsense{% endblock %}
+{% block content %}
+<div class="flex flex-wrap items-center gap-4">
+  <h1 class="text-xl font-semibold text-slate-900">Incidents</h1>
+  <form id="incident-controls" class="flex flex-wrap items-center gap-4 text-sm"
+        hx-get="/partials/incidents" hx-target="#incident-feed" hx-trigger="change, pagechange">
+    <label class="flex items-center gap-1">Severity
+      <select name="severity" class="border border-slate-300 rounded px-2 py-1 bg-white">
+        <option value="">all</option>
+        {% for s in ["low", "medium", "high", "critical", "unknown"] %}
+        <option value="{{ s }}" {% if filter_severity == s %}selected{% endif %}>{{ "model unavailable" if s == "unknown" else s }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="flex items-center gap-1">
+      <input type="checkbox" name="include_benign" value="true" {% if filter_include_benign %}checked{% endif %} class="rounded border-slate-300">
+      Show benign
+    </label>
+    <label class="flex items-center gap-1">
+      <input type="checkbox" name="session" value="all" {% if filter_session == "all" %}checked{% endif %} class="rounded border-slate-300">
+      Show earlier sessions
+    </label>
+    <label class="flex items-center gap-1">Per page
+      <select name="page_size" class="border border-slate-300 rounded px-2 py-1 bg-white">
+        {% for n in page_sizes %}
+        <option value="{{ n }}" {% if page_size == n %}selected{% endif %}>{{ n }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <input id="incident-page" type="hidden" name="page" value="{{ page }}">
+    {% if open_incident %}
+    <input id="incident-open" type="hidden" name="open" value="{{ open_incident }}">
+    {% endif %}
+  </form>
+</div>
+<script>
+  (() => {
+    const STORAGE_KEY = 'secwatch_incidents_page_size';
+    const ALLOWED = new Set(['10', '20', '50', '100']);
+    const form = document.getElementById('incident-controls');
+    if (!form) return;
+    const sizeSel = form.querySelector('select[name="page_size"]');
+    const params = new URLSearchParams(window.location.search);
+    if (sizeSel && !params.has('page_size')) {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved && ALLOWED.has(saved)) sizeSel.value = saved;
+      } catch (_) {}
+    }
+    form.addEventListener('change', (e) => {
+      const pageEl = form.querySelector('input[name="page"]');
+      const openEl = form.querySelector('input[name="open"]');
+      if (pageEl) pageEl.value = '1';
+      if (openEl) openEl.remove();
+      if (e.target === sizeSel) {
+        try { localStorage.setItem(STORAGE_KEY, sizeSel.value); } catch (_) {}
+      }
+    });
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('#incident-feed [data-incident-page]');
+      if (!btn || btn.disabled) return;
+      const pageEl = form.querySelector('input[name="page"]');
+      const openEl = form.querySelector('input[name="open"]');
+      if (pageEl) pageEl.value = btn.dataset.incidentPage;
+      if (openEl) openEl.remove();
+      if (window.htmx) window.htmx.trigger(form, 'pagechange');
+    });
+    document.addEventListener('htmx:configRequest', (e) => {
+      const elt = e.detail && e.detail.elt;
+      if (!elt || !elt.hasAttribute('data-clear-open')) return;
+      if (e.detail.parameters) delete e.detail.parameters.open;
+      const openEl = form.querySelector('input[name="open"]');
+      if (openEl) openEl.remove();
+    });
+  })();
+</script>
+<p class="text-xs text-slate-500">Showing the current session (the most recent one when stopped).
+  Rows marked “earlier data” predate monitoring sessions.</p>
+<div id="incident-feed" hx-get="/partials/incidents" hx-trigger="load, every 5s"
+     hx-include="#incident-controls">
+  <p class="text-sm text-slate-500">Loading incidents…</p>
+</div>
+{% endblock %}

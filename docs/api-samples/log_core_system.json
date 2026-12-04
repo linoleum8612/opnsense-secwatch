@@ -1,0 +1,160 @@
+{
+ "filters": "",
+ "rows": [
+  {
+   "timestamp": "2026-12-01T08:13:34",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "configctl",
+   "pid": "80088",
+   "rnum": 1,
+   "line": " event @ 1796112814.00 msg: Dec  1 08:13:34 OPNsense.internal config[52123]: config-event: new_config /conf/backup/config-1796112814.0005.xml"
+  },
+  {
+   "timestamp": "2026-12-01T08:13:23",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "configctl",
+   "pid": "83280",
+   "rnum": 2,
+   "line": " event @ 1796112802.65 msg: Dec  1 08:13:22 OPNsense.internal config[52123]: config-event: new_config /conf/backup/config-1796112802.6438.xml"
+  },
+  {
+   "timestamp": "2026-12-01T08:09:06",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "configctl",
+   "pid": "1130",
+   "rnum": 3,
+   "line": " event @ 1796112545.68 msg: Dec  1 08:09:05 OPNsense.internal config[60011]: config-event: new_config /conf/backup/config-1796112545.6742.xml"
+  },
+  {
+   "timestamp": "2026-12-01T08:05:33",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "configctl",
+   "pid": "33088",
+   "rnum": 4,
+   "line": " event @ 1796112332.95 msg: Dec  1 08:05:32 OPNsense.internal config[60011]: config-event: new_config /conf/backup/config-1796112332.9485.xml"
+  },
+  {
+   "timestamp": "2026-12-01T07:55:51",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "configctl",
+   "pid": "4930",
+   "rnum": 5,
+   "line": " event @ 1796111751.40 msg: Dec  1 07:55:51 OPNsense.internal config[60011]: config-event: new_config /conf/backup/config-1796111751.4016.xml"
+  },
+  {
+   "timestamp": "2026-12-01T07:55:51",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "opnsense",
+   "pid": "31612",
+   "rnum": 6,
+   "line": " /usr/local/sbin/pluginctl: plugins_configure user_changed (execute task : core_user_changed_groups(1,root))"
+  },
+  {
+   "timestamp": "2026-12-01T07:55:51",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "opnsense",
+   "pid": "31612",
+   "rnum": 7,
+   "line": " /usr/local/sbin/pluginctl: plugins_configure user_changed (1,root)"
+  },
+  {
+   "timestamp": "2026-12-01T07:54:06",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "configctl",
+   "pid": "33082",
+   "rnum": 8,
+   "line": " event @ 1796111645.64 msg: Dec  1 07:54:05 OPNsense.internal config[66417]: config-event: new_config /conf/backup/config-1796111645.634.xml"
+  },
+  {
+   "timestamp": "2026-12-01T07:54:05",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "opnsense",
+   "pid": "3880",
+   "rnum": 9,
+   "line": " /usr/local/sbin/pluginctl: plugins_configure user_changed (execute task : core_user_changed_groups(1,sysadmin))"
+  },
+  {
+   "timestamp": "2026-12-01T07:54:05",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "opnsense",
+   "pid": "3880",
+   "rnum": 10,
+   "line": " /usr/local/sbin/pluginctl: plugins_configure user_changed (1,sysadmin)"
+  },
+  {
+   "timestamp": "2026-12-01T07:53:16",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "configctl",
+   "pid": "71966",
+   "rnum": 11,
+   "line": " event @ 1796111595.70 msg: Dec  1 07:53:15 OPNsense.internal config[60011]: config-event: new_config /conf/backup/config-1796111595.6948.xml"
+  },
+  {
+   "timestamp": "2026-12-01T07:51:25",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "opnsense",
+   "pid": "68038",
+   "rnum": 12,
+   "line": " /system_advanced_admin.php: plugins_configure dhcp (execute task : radvd_configure_dhcp())"
+  },
+  {
+   "timestamp": "2026-12-01T07:51:25",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 1,
+   "severity": "Notice",
+   "process_name": "opnsense",
+   "pid": "68038",
+   "rnum": 13,
+   "line": " /system_advanced_admin.php: plugins_configure dhcp ()"
+  },
+  {
+   "timestamp": "2026-12-01T07:51:24",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 21,
+   "severity": "Notice",
+   "process_name": "config",
+   "pid": "68038",
+   "rnum": 14,
+   "line": " /system_advanced_admin.php: plugins_configure dns (execute task : unbound_configure_do())"
+  },
+  {
+   "timestamp": "2026-12-01T07:51:24",
+   "parser": "SysLogFormatRFC5424",
+   "facility": 21,
+   "severity": "Notice",
+   "process_name": "config",
+   "pid": "68038",
+   "rnum": 15,
+   "line": " /system_advanced_admin.php: plugins_configure dns (execute task : dnsmasq_configure_do())"
+  }
+ ],
+ "total_rows": 16,
+ "origin": "system",
+ "rowCount": 15,
+ "total": 16,
+ "current": 1
+}

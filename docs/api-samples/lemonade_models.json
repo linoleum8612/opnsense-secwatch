@@ -1,0 +1,1101 @@
+{
+  "data": [
+    {
+      "checkpoint": "accounts/examplecloud/routers/deepseek-v4p1-flash-1017-flex",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/deepseek-v4p1-flash-1017-flex"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/deepseek-v4p1-flash-1017-flex",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/deepseek-v4p1-flash-1017-spot",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/deepseek-v4p1-flash-1017-spot"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/deepseek-v4p1-flash-1017-spot",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/deepseek-v4p1-flash-1017-ultrafast",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/deepseek-v4p1-flash-1017-ultrafast"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/deepseek-v4p1-flash-1017-ultrafast",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/deepseek-v4p1-flash-spot",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/deepseek-v4p1-flash-spot"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/deepseek-v4p1-flash-spot",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/glm-5p2-fast",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/glm-5p2-fast"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/glm-5p2-fast",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/glm-5p3-fast",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/glm-5p3-fast"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/glm-5p3-fast",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/glm-5p3-flash-flex",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/glm-5p3-flash-flex"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/glm-5p3-flash-flex",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/glm-5p3-flex",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/glm-5p3-flex"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/glm-5p3-flex",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/glm-5p3-spot",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/glm-5p3-spot"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/glm-5p3-spot",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/kimi-k3-fast",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/kimi-k3-fast"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/kimi-k3-fast",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/kimi-k3-spot",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/kimi-k3-spot"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/kimi-k3-spot",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/routers/spot-deepseek-v4-flash",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/routers/spot-deepseek-v4-flash"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.accounts/examplecloud/routers/spot-deepseek-v4-flash",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "auto",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "auto"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.auto",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/deepseek-v4p1-flash",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/deepseek-v4p1-flash"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 4096,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.deepseek-v4p1-flash",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/deepseek-v4p1-flash-1017",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/deepseek-v4p1-flash-1017"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.deepseek-v4p1-flash-1017",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/ember-1",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/ember-1"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.ember-1",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "firerouter/auto",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "firerouter/auto"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.firerouter/auto",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/glm-5p3",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/glm-5p3"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 4096,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.glm-5p3",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/glm-5p3-flash",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/glm-5p3-flash"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.glm-5p3-flash",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/gpt-oss-120b",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/gpt-oss-120b"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 4096,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.gpt-oss-120b",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/hy4-flash",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/hy4-flash"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 524288,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.hy4-flash",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 524288,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/inkling",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/inkling"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.inkling",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/inkling-2-mini",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/inkling-2-mini"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.inkling-2-mini",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/kimi-k3",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/kimi-k3"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.kimi-k3",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/minimax-m3",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/minimax-m3"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 512000,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.minimax-m3",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "max_context_window": 512000,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/minimax-m3p1-flash",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/minimax-m3p1-flash"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 1048576,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.minimax-m3p1-flash",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "max_context_window": 1048576,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/nemotron-3-ultra-nvfp4",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/nemotron-3-ultra-nvfp4"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 262144,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.nemotron-3-ultra-nvfp4",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "max_context_window": 262144,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/nemotron-lightning-3p5-30b-a3b",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/nemotron-lightning-3p5-30b-a3b"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 4096,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.nemotron-lightning-3p5-30b-a3b",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/qwen3p8-2p4t-a95b",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/qwen3p8-2p4t-a95b"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 262144,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.qwen3p8-2p4t-a95b",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "max_context_window": 262144,
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/qwen3p8-max",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/qwen3p8-max"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "examplecloud.qwen3p8-max",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/glm-5p3",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/glm-5p3"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 4096,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "opnsense-deep",
+      "labels": [
+        "cloud",
+        "chat",
+        "tool-calling"
+      ],
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    },
+    {
+      "checkpoint": "accounts/examplecloud/models/deepseek-v4p1-flash",
+      "checkpoint_status": [
+        {
+          "present": true,
+          "registry": "",
+          "required": true,
+          "type": "main"
+        }
+      ],
+      "checkpoints": {
+        "main": "accounts/examplecloud/models/deepseek-v4p1-flash"
+      },
+      "cloud_provider": "examplecloud",
+      "components": [],
+      "context_length": 4096,
+      "created": 1234567890,
+      "downloaded": true,
+      "id": "opnsense-fast",
+      "labels": [
+        "cloud",
+        "chat",
+        "vision",
+        "tool-calling"
+      ],
+      "object": "model",
+      "owned_by": "lemonade",
+      "recipe": "cloud",
+      "recipe_options": {},
+      "registry_source": "huggingface",
+      "source": "huggingface",
+      "suggested": true,
+      "update_available": false
+    }
+  ],
+  "object": "list"
+}

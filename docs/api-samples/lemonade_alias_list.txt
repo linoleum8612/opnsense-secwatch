@@ -1,0 +1,3 @@
+Registered model aliases:
+  opnsense-deep -> examplecloud.glm-5p3 [cloud, downloaded=no]
+  opnsense-fast -> examplecloud.deepseek-v4p1-flash [cloud, downloaded=no]

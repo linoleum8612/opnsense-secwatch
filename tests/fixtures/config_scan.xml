@@ -1,0 +1,127 @@
+<opnsense>
+  <version>26.7-synthetic</version>
+  <revision>
+    <username>root@lab.example</username>
+    <description>synthetic save</description>
+    <time>1796112814.00</time>
+  </revision>
+  <system>
+    <hostname>scan-fw</hostname>
+    <domain>lab.example</domain>
+    <dnsallowoverride>0</dnsallowoverride>
+    <disableconsolemenu>1</disableconsolemenu>
+    <timezone>Etc/UTC</timezone>
+    <timeservers>0.pool.ntp.org 1.pool.ntp.org</timeservers>
+    <webgui>
+      <protocol>https</protocol>
+      <port/>
+      <interfaces/>
+      <session_timeout>240</session_timeout>
+      <disablehttpredirect>0</disablehttpredirect>
+    </webgui>
+    <ssh>
+      <enabled>enabled</enabled>
+      <permitrootlogin>0</permitrootlogin>
+      <interfaces>lan</interfaces>
+    </ssh>
+    <user uuid="u-admin">
+      <name>admin</name>
+      <uid>0</uid>
+      <disabled>0</disabled>
+      <scope>system</scope>
+      <priv>page-all</priv>
+      <descr>Administrator</descr>
+      <email>admin@lab.example</email>
+      <password>SCAN-SENTINEL-PASS</password>
+      <apikeys>SCAN-SENTINEL-API</apikeys>
+      <authorizedkeys>SCAN-SENTINEL-KEY</authorizedkeys>
+      <otp_seed>SCAN-SENTINEL-OTP</otp_seed>
+      <pwd_changed_at>1796111645.6335</pwd_changed_at>
+    </user>
+    <user uuid="u-view">
+      <name>viewer</name>
+      <uid>2001</uid>
+      <disabled>1</disabled>
+      <priv>page-status-interfaces</priv>
+      <password>SCAN-SENTINEL-PASS2</password>
+    </user>
+    <group uuid="g-adm">
+      <name>admins</name>
+      <gid>1999</gid>
+      <priv>page-all</priv>
+      <member>0</member>
+    </group>
+  </system>
+  <interfaces>
+    <wan>
+      <if>em0</if><descr>WAN</descr><ipaddr>203.0.113.20</ipaddr><subnet>24</subnet>
+      <blockbogons>1</blockbogons><blockpriv>1</blockpriv>
+    </wan>
+    <lan>
+      <if>em1</if><descr>LAN</descr><ipaddr>192.168.1.1</ipaddr><subnet>24</subnet>
+    </lan>
+    <opt1>
+      <enable>0</enable><if>em2</if><descr>GUEST</descr>
+    </opt1>
+  </interfaces>
+  <filter>
+    <rule>
+      <type>pass</type><interface>wan</interface><tracker>1700000100</tracker>
+      <ipprotocol>inet</ipprotocol>
+      <source><any/></source><destination><any/></destination>
+      <disabled>1</disabled><descr>lab any any (off)</descr>
+    </rule>
+    <rule>
+      <type>pass</type><interface>lan</interface><tracker>1700000101</tracker>
+      <ipprotocol>inet</ipprotocol>
+      <source><network>lan</network></source><destination><any/></destination>
+      <log/><descr>LAN out</descr>
+    </rule>
+  </filter>
+  <aliases>
+    <alias><name>OldList</name><type>host</type><content>10.0.0.1</content><descr>legacy</descr></alias>
+  </aliases>
+  <nat><outbound><mode>automatic</mode></outbound></nat>
+  <dhcpd>
+    <lan><range><from>192.168.1.100</from><to>192.168.1.199</to></range></lan>
+  </dhcpd>
+  <dnsmasq><dnssec>0</dnssec></dnsmasq>
+  <ipsec><phase1><definition>legacy-tunnel</definition></phase1></ipsec>
+  <widgets><custom><gadget>weather</gadget></custom></widgets>
+  <OPNsense>
+    <Firewall>
+      <Filter>
+        <general><no_antilockout>0</no_antilockout></general>
+        <rules>
+          <rule uuid="93a77aea-0000-4000-8000-000000000001">
+            <enabled>1</enabled><sequence>5</sequence><action>pass</action>
+            <interface>lan</interface><direction>in</direction><ipprotocol>inet</ipprotocol>
+            <protocol>any</protocol><source_net>lan</source_net><destination_net>any</destination_net>
+            <log>1</log><description>LAN allow</description>
+          </rule>
+          <rule uuid="b2c3d4e5-0000-4000-8000-000000000002">
+            <enabled>0</enabled><sequence>9</sequence><action>pass</action>
+            <interface>wan</interface><direction>in</direction><ipprotocol>inet</ipprotocol>
+            <protocol>any</protocol><source_net>any</source_net><destination_net>any</destination_net>
+            <log>0</log><description>disabled WAN any any</description>
+          </rule>
+        </rules>
+      </Filter>
+      <Alias>
+        <aliases>
+          <alias uuid="a-1"><name>AdminHosts</name><type>host</type><enabled>1</enabled><content>192.168.1.10</content></alias>
+        </aliases>
+      </Alias>
+    </Firewall>
+    <monit>
+      <general><enabled>0</enabled></general>
+      <alert uuid="al-1"><enabled>1</enabled><recipient>ops@lab.example</recipient></alert>
+    </monit>
+    <unboundplus>
+      <general><enabled>1</enabled><port>53</port><dnssec>1</dnssec></general>
+      <advanced><hideidentity>1</hideidentity><hideversion>1</hideversion><qnameminstrict>0</qnameminstrict></advanced>
+    </unboundplus>
+    <wireguard><general><enabled>0</enabled></general></wireguard>
+    <IPsec><general><passthrough_networks>192.168.77.0/24</passthrough_networks></general></IPsec>
+  </OPNsense>
+</opnsense>

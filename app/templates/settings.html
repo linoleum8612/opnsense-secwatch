@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Settings &amp; Lemonade Telemetry — SecWatch for OPNsense{% endblock %}
+{% block content %}
+<h1 class="text-xl font-semibold text-slate-900">Settings &amp; Lemonade telemetry</h1>
+
+<section id="connection-check" class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+  <h2 class="font-semibold text-slate-900">Connection check</h2>
+  <p class="text-sm text-slate-600">Read-only self-service diagnostics: OPNsense credentials and
+    per-endpoint privileges (a <code>403</code> is mapped to the exact privilege to grant),
+    Lemonade reachability/aliases, notifications, budgets, database and monitor state.
+    Nothing is changed and no config data is stored.</p>
+  <div class="flex flex-wrap items-center gap-3">
+    <button hx-get="/partials/diagnostics" hx-target="#diagnostics-results" hx-swap="outerHTML"
+            hx-indicator="#diagnostics-spinner" hx-disabled-elt="this"
+            class="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-50">
+      Run checks</button>
+    <button hx-post="/partials/diagnostics/llm" hx-target="#llm-results" hx-swap="outerHTML"
+            hx-indicator="#llm-spinner" hx-disabled-elt="this"
+            hx-confirm="This sends one real model call per alias and spends LLM tokens. Continue?"
+            class="px-3 py-1.5 rounded bg-purple-600 text-white text-xs font-semibold hover:bg-purple-700 disabled:opacity-50">
+      Test models (uses LLM tokens)</button>
+    <span id="diagnostics-spinner" class="htmx-indicator text-xs text-slate-500">checking…</span>
+    <span id="llm-spinner" class="htmx-indicator text-xs text-slate-500">calling models…</span>
+  </div>
+  <div id="diagnostics-results" aria-live="polite">
+    <p class="text-sm text-slate-500">No checks run yet — press “Run checks”.</p>
+  </div>
+  <div id="llm-results" aria-live="polite"></div>
+</section>
+
+<section class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+  <h2 class="font-semibold text-slate-900">Sampling &amp; detection controls</h2>
+  <form id="settings-form" class="grid sm:grid-cols-2 gap-3 text-sm"
+        hx-post="/partials/settings" hx-target="#toasts" hx-swap="beforeend">
+    <fieldset class="sm:col-span-2 flex items-center gap-4">
+      <legend class="text-xs uppercase tracking-wide text-slate-500">Condense mode</legend>
+      <label class="flex items-center gap-1">
+        <input type="radio" name="condense_mode" value="window" {% if runtime.condense_mode == "window" %}checked{% endif %}> window
+      </label>
+      <label class="flex items-center gap-1">
+        <input type="radio" name="condense_mode" value="sample" {% if runtime.condense_mode == "sample" %}checked{% endif %}> sample
+      </label>
+    </fieldset>
+    <label class="flex flex-col gap-1">Window (seconds, 10–3600)
+      <input type="number" name="window_sec" min="10" max="3600" value="{{ runtime.window_sec }}" class="border border-slate-300 rounded px-2 py-1">
+    </label>
+    <label class="flex flex-col gap-1">Sample interval (seconds, 30–86400)
+      <input type="number" name="sample_interval_sec" min="30" max="86400" value="{{ runtime.sample_interval_sec }}" class="border border-slate-300 rounded px-2 py-1">
+    </label>
+    <label class="flex flex-col gap-1">Sample duration (seconds, 10–3600)
+      <input type="number" name="sample_duration_sec" min="10" max="3600" value="{{ runtime.sample_duration_sec }}" class="border border-slate-300 rounded px-2 py-1">
+    </label>
+    <label class="flex flex-col gap-1">Attach raw log lines (0–20)
+      <input type="number" name="attach_raw_lines" min="0" max="20" value="{{ runtime.attach_raw_lines }}" class="border border-slate-300 rounded px-2 py-1">
+    </label>
+    <label class="flex items-center gap-2">
+      <input type="hidden" name="always_evaluate" value="false">
+      <input type="checkbox" name="always_evaluate" value="true" {% if runtime.always_evaluate %}checked{% endif %}>
+      Always evaluate windows (even without Stage 1 flags)
+    </label>
+    <label class="flex items-center gap-2">
+      <input type="hidden" name="attach_raw_always" value="false">
+      <input type="checkbox" name="attach_raw_always" value="true" {% if runtime.attach_raw_always %}checked{% endif %}>
+      Always attach raw log lines
+    </label>
+    <label class="flex flex-col gap-1">Discord minimum severity
+      <select name="discord_min_severity" class="border border-slate-300 rounded px-2 py-1 bg-white">
+        {% for s in ["benign", "low", "medium", "high", "critical"] %}
+        <option value="{{ s }}" {% if runtime.discord_min_severity == s %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="flex flex-col gap-1">Discord cooldown (seconds)
+      <input type="number" name="discord_cooldown_sec" min="0" value="{{ runtime.discord_cooldown_sec }}" class="border border-slate-300 rounded px-2 py-1">
+    </label>
+    <label class="flex items-center gap-2">
+      <input type="hidden" name="host_tracking" value="false">
+      <input type="checkbox" name="host_tracking" value="true" {% if runtime.host_tracking %}checked{% endif %}>
+      Track internal hosts (ARP + firewall logs)
+    </label>
+    <label class="flex items-center gap-2">
+      <input type="hidden" name="new_device_alerts" value="false">
+      <input type="checkbox" name="new_device_alerts" value="true" {% if runtime.new_device_alerts %}checked{% endif %}>
+      Send Discord alert for new devices
+    </label>
+    <label class="flex flex-col gap-1">Host learning period (hours, 0 disables)
+      <input type="number" name="host_learning_hours" min="0" max="720" value="{{ runtime.host_learning_hours }}" class="border border-slate-300 rounded px-2 py-1">
+    </label>
+    <div class="sm:col-span-2">
+      <button type="submit" class="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700">Save settings</button>
+    </div>
+  </form>
+</section>
+
+<section class="bg-white border border-slate-200 rounded-lg p-4 space-y-2 text-sm">
+  <h2 class="font-semibold text-slate-900">Discord</h2>
+  <p>Webhook:
+    {% if secrets_set.discord_webhook_url %}
+    <span class="px-1.5 py-0.5 rounded bg-green-100 text-green-800 border border-green-300 text-xs">set</span>
+    {% else %}
+    <span class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 border border-gray-300 text-xs">not set</span>
+    {% endif %}
+  </p>
+  <button hx-post="/partials/discord-test" hx-target="#toasts" hx-swap="beforeend"
+          class="px-3 py-1.5 rounded bg-sky-600 text-white text-xs font-semibold hover:bg-sky-700">Send test notification</button>
+</section>
+
+<section class="bg-white border border-slate-200 rounded-lg p-4 space-y-2 text-sm">
+  <h2 class="font-semibold text-slate-900">Secrets status</h2>
+  <p class="text-xs text-slate-500">Values are never shown or returned — configure them via environment variables.</p>
+  <ul class="space-y-1">
+    {% for key, label in [("opnsense_api_key", "OPNsense API key"), ("opnsense_api_secret", "OPNsense API secret"), ("lemonade_api_key", "Lemonade API key"), ("discord_webhook_url", "Discord webhook")] %}
+    <li class="flex items-center gap-2">{{ label }}
+      {% if secrets_set[key] %}
+      <span class="px-1.5 py-0.5 rounded bg-green-100 text-green-800 border border-green-300 text-xs">set</span>
+      {% else %}
+      <span class="px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 border border-gray-300 text-xs">unset</span>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="space-y-2">
+  <h2 class="font-semibold text-slate-900">Lemonade telemetry</h2>
+  <div hx-get="/partials/telemetry" hx-trigger="load, every 10s">
+    <p class="text-sm text-slate-500">Loading telemetry…</p>
+  </div>
+</section>
+{% endblock %}

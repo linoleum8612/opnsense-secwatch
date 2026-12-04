@@ -1,0 +1,10 @@
+<form id="audit-run" {% if oob %}hx-swap-oob="true"{% endif %}
+      class="bg-white border border-slate-200 rounded-lg px-4 py-3 flex flex-wrap items-center gap-3 text-sm"
+      hx-post="/partials/audit/run" hx-target="#audit-result">
+  <button type="submit" name="mode" value="full"
+          {% if audit_running %}disabled title="An audit is already running"{% endif %}
+          class="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-50">Run full audit</button>
+  <button type="submit" name="mode" value="change"
+          {% if audit_running %}disabled title="An audit is already running"{% elif not change_enabled %}disabled title="{{ change_reason }}"{% endif %}
+          class="px-3 py-1.5 rounded bg-slate-700 text-white text-xs font-semibold hover:bg-slate-800 disabled:opacity-50">Run change audit</button>
+</form>

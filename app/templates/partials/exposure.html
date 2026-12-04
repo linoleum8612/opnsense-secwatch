@@ -1,0 +1,186 @@
+{% import "_macros.html" as m %}
+<section id="exposure-panel"
+         class="space-y-4"
+         {% if monitor.running %}hx-get="/partials/exposure?hours={{ hours }}" hx-trigger="every 15s" hx-swap="outerHTML"{% endif %}>
+  <div class="bg-white border border-slate-200 rounded-lg p-4 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="text-slate-600 font-medium">Window:</span>
+      {% for opt_hours, opt_label in [(1, "1 h"), (24, "24 h"), (168, "7 d")] %}
+      <button type="button"
+              hx-get="/partials/exposure?hours={{ opt_hours }}"
+              hx-target="#exposure-panel"
+              hx-swap="outerHTML"
+              class="px-2.5 py-1 rounded border text-xs font-medium {% if hours == opt_hours %}bg-blue-600 text-white border-blue-600{% else %}bg-white text-slate-700 border-slate-300 hover:bg-slate-50{% endif %}">
+        {{ opt_label }}
+      </button>
+      {% endfor %}
+    </div>
+    <p class="text-xs text-slate-600">
+      {% if has_sessions %}
+      Monitoring ran for <span class="font-semibold text-slate-800">{{ coverage.monitored_sec|duration }}</span> in the last {{ hours_label }}.
+      {% else %}
+      Monitoring has never run.
+      {% endif %}
+    </p>
+  </div>
+
+  {% if not has_sessions %}
+  <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-lg px-4 py-3 text-sm">
+    Monitoring has not run yet. Start monitoring on the <a href="/" class="underline font-medium">Dashboard</a> to collect rule-hit evidence.
+  </div>
+  {% endif %}
+  {% if not all_rules and has_windows and not has_any_rule_hits %}
+  <div class="bg-slate-50 border border-slate-200 text-slate-700 rounded-lg px-4 py-3 text-sm">
+    No per-rule hits have been recorded yet — firewall events without rule IDs cannot be matched to rules.
+  </div>
+  {% endif %}
+
+  {% if not has_audit %}
+  <div class="bg-blue-50 border border-blue-200 text-blue-900 rounded-lg px-4 py-3 text-sm">
+    No config audit yet. <a href="/audit" class="underline font-medium">Run an audit to see rule details</a> (interface, source, destination, ports, and logging status).
+  </div>
+  {% endif %}
+
+  {% if logging_off %}
+  <div class="bg-amber-50 border border-amber-300 text-amber-900 rounded-lg px-4 py-3 text-sm">
+    Pass logging is off for {{ logging_off|length }} enabled rule(s). Hits on those rules are not visible until rule logging is enabled.
+  </div>
+  {% endif %}
+
+  <div class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="font-semibold text-slate-900">WAN-facing pass rules</h2>
+      <span class="text-xs text-slate-500">{{ exposed_rules|length }} rule(s) with observed hits</span>
+    </div>
+
+    {% if exposed_rules %}
+    <div class="space-y-3">
+      {% for r in exposed_rules %}
+      <article class="border border-slate-200 rounded-lg p-3 bg-slate-50 space-y-2">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="min-w-0 space-y-0.5">
+            <p class="font-medium text-sm text-slate-900 break-words">{{ r.display_name }}</p>
+            {% if not r.joined %}
+            <p class="text-xs text-slate-500">{% if r.rid|length == 36 and "-" in r.rid %}not in your latest audit — run an audit to see rule details{% else %}system or legacy rule{% endif %}</p>
+            {% endif %}
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            {{ m.chip(r.display_interface) }}
+            {% if r.new_sources.count > 0 %}
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border bg-amber-100 text-amber-900 border-amber-300">
+              {{ r.new_sources.count }} new source{{ "s" if r.new_sources.count != 1 }}
+            </span>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if r.joined %}
+        <p class="text-xs font-mono text-slate-700 break-all">
+          {{ r.source }} → {{ r.destination }}{% if r.ports %}:{{ r.ports }}{% endif %}
+        </p>
+        {% endif %}
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+          <div>
+            <span class="text-slate-500 block">Hits</span>
+            <span class="font-semibold text-slate-900">{{ r.hits }}</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Distinct sources</span>
+            <span class="font-semibold text-slate-900">{{ r.distinct_sources }}</span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Top ports</span>
+            <span class="font-mono text-slate-800 break-words">
+              {% if r.top_ports %}{% for p in r.top_ports[:5] %}{{ p.port }}{% if not loop.last %}, {% endif %}{% endfor %}{% else %}—{% endif %}
+            </span>
+          </div>
+          <div>
+            <span class="text-slate-500 block">Last seen</span>
+            <span class="text-slate-800" title="{{ r.last_seen|dt }}">{{ r.last_seen|reltime }}</span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-sm text-slate-500">No WAN pass rule hits observed in the last {{ hours_label }}.</p>
+    {% endif %}
+  </div>
+
+  <div class="space-y-2">
+    <details data-id="exp-logging-off" class="bg-white border border-slate-200 rounded-lg">
+      <summary class="px-4 py-3 flex items-center justify-between gap-2 text-sm font-medium text-slate-900">
+        <span class="flex items-center gap-2">{{ m.chevron() }}<span>Enabled pass rules with logging off</span></span>
+        <span class="text-xs text-slate-500">{{ logging_off|length }}</span>
+      </summary>
+      <div class="px-4 pb-3 space-y-2 text-xs sm:text-sm border-t border-slate-100 pt-2">
+        {% if not has_audit %}
+        <p class="text-slate-500">Run an audit to see which enabled pass rules have logging turned off.</p>
+        {% elif logging_off %}
+        <p class="text-xs text-slate-600">Enable "Log packets that are handled by this rule" on each rule in OPNsense and click Apply (see Setup §5).</p>
+        <ul class="space-y-1.5">
+          {% for r in logging_off %}
+          <li class="border-t border-slate-100 pt-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="font-medium text-slate-800 break-words">{{ r.description or r.rid }}</span>
+            <span class="text-xs text-slate-500">Firewall → Rules → {{ (r.interface or "all").upper() }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-slate-500">All enabled pass rules have logging enabled.</p>
+        {% endif %}
+      </div>
+    </details>
+
+    {% if has_audit and coverage.monitored_sec >= 3600 %}
+    <details data-id="exp-no-traffic" class="bg-white border border-slate-200 rounded-lg">
+      <summary class="px-4 py-3 flex items-center justify-between gap-2 text-sm font-medium text-slate-900">
+        <span class="flex items-center gap-2">{{ m.chevron() }}<span>Enabled pass rules with no observed traffic</span></span>
+        <span class="text-xs text-slate-500">{{ no_traffic|length }}</span>
+      </summary>
+      <div class="px-4 pb-3 space-y-2 text-xs sm:text-sm border-t border-slate-100 pt-2">
+        <p class="text-xs text-slate-600">Monitored {{ coverage.monitored_sec|duration }} in the last {{ hours_label }}.</p>
+        {% if no_traffic %}
+        <ul class="space-y-1.5">
+          {% for r in no_traffic %}
+          <li class="border-t border-slate-100 pt-1.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+            <span class="font-medium text-slate-800 break-words">{{ r.description or r.rid }}</span>
+            <span class="text-xs font-mono text-slate-500 break-all">{{ (r.interface or "all").upper() }}: {{ r.source }} → {{ r.destination }}{% if r.ports %}:{{ r.ports }}{% endif %}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-slate-500">Every logged enabled pass rule observed traffic in this period.</p>
+        {% endif %}
+      </div>
+    </details>
+    {% endif %}
+
+    <details data-id="exp-new-sources" class="bg-white border border-slate-200 rounded-lg">
+      <summary class="px-4 py-3 flex items-center justify-between gap-2 text-sm font-medium text-slate-900">
+        <span class="flex items-center gap-2">{{ m.chevron() }}<span>Rules with traffic from new sources</span></span>
+        <span class="text-xs text-slate-500">{{ new_source_rules|length }}</span>
+      </summary>
+      <div class="px-4 pb-3 space-y-2 text-xs sm:text-sm border-t border-slate-100 pt-2">
+        {% if new_source_rules %}
+        <ul class="space-y-2">
+          {% for r in new_source_rules %}
+          <li class="border-t border-slate-100 pt-1.5 space-y-0.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-medium text-slate-800 break-words">{{ r.display_name }}</span>
+              <span class="text-xs font-semibold text-amber-800">{{ r.new_sources.count }} new</span>
+            </div>
+            {% if r.new_sources.examples %}
+            <p class="text-xs font-mono text-slate-600 break-all">{{ r.new_sources.examples|join(", ") }}</p>
+            {% endif %}
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-slate-500">No new source addresses observed in the last {{ hours_label }}.</p>
+        {% endif %}
+      </div>
+    </details>
+  </div>
+</section>

@@ -1,0 +1,191 @@
+<?xml version="1.0"?>
+<!-- SYNTHETIC test configuration v2 — v1 after realistic (mixed) admin edits:
+     HTTPS WebGUI + root SSH login fixed, WAN any-any removed, duplicate gone;
+     BUT a new WAN any-any RDP rule appeared and SSH now listens on WAN.
+     NO real data; "secrets" are obviously fake scrubber placeholders. -->
+<opnsense>
+  <system>
+    <hostname>test-fw</hostname>
+    <domain>example.test</domain>
+    <user uuid="11111111-1111-4111-8111-111111111111">
+      <uid>0</uid>
+      <name>root</name>
+      <password>TEST-FAKE-PASSWORD-NOT-REAL</password>
+      <authorizedkeys>TEST-FAKE-SSH-PUBLIC-KEY-NOT-REAL</authorizedkeys>
+      <apikeys>TEST-FAKE-API-KEY-NOT-REAL</apikeys>
+    </user>
+    <webgui>
+      <protocol>https</protocol>
+      <port>8080</port>
+      <interfaces></interfaces>
+    </webgui>
+    <ssh>
+      <enabled>enabled</enabled>
+      <permitrootlogin>0</permitrootlogin>
+      <interfaces>wan</interfaces>
+    </ssh>
+  </system>
+  <interfaces>
+    <wan>
+      <if>em0</if>
+      <enable>1</enable>
+      <ipaddr>203.0.113.10</ipaddr>
+      <subnet>24</subnet>
+    </wan>
+    <lan>
+      <if>em1</if>
+      <descr>LAN</descr>
+      <enable>1</enable>
+      <ipaddr>192.168.10.1</ipaddr>
+      <subnet>24</subnet>
+    </lan>
+  </interfaces>
+  <filter>
+    <rule>
+      <type>pass</type>
+      <interface>wan</interface>
+      <ipprotocol>inet</ipprotocol>
+      <protocol>tcp</protocol>
+      <source>
+        <any></any>
+      </source>
+      <destination>
+        <network>wanip</network>
+        <port>3389</port>
+      </destination>
+      <descr>Legacy RDP allow (old filter tree)</descr>
+      <tracker>1700000001</tracker>
+    </rule>
+  </filter>
+  <OPNsense>
+    <Firewall>
+      <Filter>
+        <rules>
+          <rule uuid="cccc0007-0000-4000-8000-000000000007">
+            <enabled>1</enabled>
+            <sequence>5</sequence>
+            <action>pass</action>
+            <quick>1</quick>
+            <interface>wan</interface>
+            <direction>in</direction>
+            <ipprotocol>inet</ipprotocol>
+            <protocol>TCP</protocol>
+            <source_net>any</source_net>
+            <source_not>0</source_not>
+            <source_port></source_port>
+            <destination_net>any</destination_net>
+            <destination_not>0</destination_not>
+            <destination_port>3389</destination_port>
+            <log>0</log>
+            <description>Temp vendor RDP access (NEW, DANGEROUS)</description>
+          </rule>
+          <rule uuid="aaaa0002-0000-4000-8000-000000000002">
+            <enabled>1</enabled>
+            <sequence>10</sequence>
+            <action>pass</action>
+            <quick>1</quick>
+            <interface>wan</interface>
+            <direction>in</direction>
+            <ipprotocol>inet</ipprotocol>
+            <protocol>TCP</protocol>
+            <source_net>any</source_net>
+            <source_not>0</source_not>
+            <source_port></source_port>
+            <destination_net>wanip</destination_net>
+            <destination_not>0</destination_not>
+            <destination_port>22</destination_port>
+            <log>0</log>
+            <description>SSH from anywhere</description>
+          </rule>
+          <rule uuid="aaaa0003-0000-4000-8000-000000000003">
+            <enabled>1</enabled>
+            <sequence>20</sequence>
+            <action>pass</action>
+            <quick>1</quick>
+            <interface>wan</interface>
+            <direction>in</direction>
+            <ipprotocol>inet</ipprotocol>
+            <protocol>TCP</protocol>
+            <source_net>AdminHosts</source_net>
+            <source_not>0</source_not>
+            <source_port></source_port>
+            <destination_net>wanip</destination_net>
+            <destination_not>0</destination_not>
+            <destination_port>443</destination_port>
+            <log>1</log>
+            <description>Web UI from admin hosts</description>
+          </rule>
+          <rule uuid="aaaa0004-0000-4000-8000-000000000004">
+            <enabled>1</enabled>
+            <sequence>30</sequence>
+            <action>pass</action>
+            <quick>1</quick>
+            <interface>lan</interface>
+            <direction>in</direction>
+            <ipprotocol>inet</ipprotocol>
+            <protocol>any</protocol>
+            <source_net>any</source_net>
+            <source_not>0</source_not>
+            <source_port></source_port>
+            <destination_net>any</destination_net>
+            <destination_not>0</destination_not>
+            <destination_port></destination_port>
+            <log>0</log>
+            <description>LAN allow everything</description>
+          </rule>
+          <rule uuid="aaaa0005-0000-4000-8000-000000000005">
+            <enabled>1</enabled>
+            <sequence>40</sequence>
+            <action>pass</action>
+            <quick>1</quick>
+            <interface>lan</interface>
+            <direction>in</direction>
+            <ipprotocol>inet</ipprotocol>
+            <protocol>TCP</protocol>
+            <source_net>any</source_net>
+            <source_not>0</source_not>
+            <source_port></source_port>
+            <destination_net>any</destination_net>
+            <destination_not>0</destination_not>
+            <destination_port>443</destination_port>
+            <log>0</log>
+            <description>HTTPS out</description>
+          </rule>
+        </rules>
+      </Filter>
+      <Alias>
+        <aliases>
+          <alias uuid="bbbb0001-0000-4000-8000-000000000001">
+            <name>AdminHosts</name>
+            <type>host</type>
+            <enabled>1</enabled>
+            <content>192.168.10.50,192.168.10.51,192.168.10.52</content>
+          </alias>
+          <alias uuid="bbbb0002-0000-4000-8000-000000000002">
+            <name>OldServers</name>
+            <type>host</type>
+            <enabled>1</enabled>
+            <content>192.168.10.200</content>
+          </alias>
+          <alias uuid="bbbb0004-0000-4000-8000-000000000004">
+            <name>MgmtPorts</name>
+            <type>port</type>
+            <enabled>1</enabled>
+            <content>22,443,8080</content>
+          </alias>
+        </aliases>
+      </Alias>
+    </Firewall>
+    <IPsec>
+      <general>
+        <enabled></enabled>
+        <passthrough_networks>192.168.99.0/24</passthrough_networks>
+      </general>
+    </IPsec>
+  </OPNsense>
+  <nat>
+    <outbound>
+      <mode>automatic</mode>
+    </outbound>
+  </nat>
+</opnsense>

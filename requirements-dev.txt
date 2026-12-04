@@ -1,0 +1,11 @@
+pytest
+pytest-asyncio
+pytest-cov
+pyyaml
+ruff
+pip-audit
+# HTTP mocking uses httpx.MockTransport (stdlib of httpx); no respx needed.
+# pyyaml: static packaging tests (compose/CI YAML parsing) only.
+# ruff + pytest-cov: lint and the ≥85 % coverage gate (see pyproject.toml / CI).
+# pip-audit: dependency advisories against the requirements.txt pins. Dev-only
+# and NON-BLOCKING in CI (continue-on-error) — report, never silently bump.

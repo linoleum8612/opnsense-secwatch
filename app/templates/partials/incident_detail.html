@@ -1,0 +1,140 @@
+{% import "_macros.html" as m %}
+<div id="incident-detail-{{ inc.id }}" class="text-sm space-y-3">
+  {% if deep_error %}
+  <div class="bg-red-50 border border-red-300 text-red-800 rounded px-3 py-2">{{ deep_error }}</div>
+  {% endif %}
+  {% if reeval_error %}
+  <div class="bg-red-50 border border-red-300 text-red-800 rounded px-3 py-2">{{ reeval_error }}</div>
+  {% endif %}
+
+  {% if inc.summary %}<p>{{ inc.summary }}</p>{% endif %}
+
+  {% if inc.fast %}
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="text-xs uppercase tracking-wide text-slate-500">Fast verdict</span>
+    {{ m.severity_pill(inc.fast.severity) }}
+    {% if inc.fast.category %}{{ m.chip(inc.fast.category) }}{% endif %}
+    <span class="text-xs text-slate-500">confidence</span> {{ m.confidence_pill(inc.fast.confidence) }}
+    {% if inc.fast.escalate_to_deep %}{{ m.chip("escalate to deep") }}{% endif %}
+  </div>
+  {% endif %}
+
+  {% if inc.flags %}
+  <div class="flex flex-wrap items-center gap-1">
+    <span class="text-xs uppercase tracking-wide text-slate-500">Window flags</span>
+    {% for flag in inc.flags %}{{ m.chip(flag) }}{% endfor %}
+  </div>
+  {% endif %}
+
+  {% if inc.src_flows %}
+  <div class="overflow-x-auto">
+    <table class="w-full text-xs border border-slate-200 rounded">
+      <thead class="bg-slate-100 text-slate-600">
+        <tr>
+          <th class="px-2 py-1 text-left">Source</th>
+          <th class="px-2 py-1 text-left">Destination</th>
+          <th class="px-2 py-1 text-left">Proto</th>
+          <th class="px-2 py-1 text-left">Port</th>
+          <th class="px-2 py-1 text-left">Action</th>
+          <th class="px-2 py-1 text-right">Count</th>
+          <th class="px-2 py-1 text-left">Iface</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for flow in inc.src_flows %}
+        <tr class="border-t border-slate-200">
+          <td class="px-2 py-1 font-mono">{{ flow.src }}{% if flow.src_zone %} ({{ flow.src_zone }}){% endif %}</td>
+          <td class="px-2 py-1 font-mono">{{ flow.dst }}{% if flow.dst_zone %} ({{ flow.dst_zone }}){% endif %}</td>
+          <td class="px-2 py-1">{{ flow.proto }}</td>
+          <td class="px-2 py-1">{{ flow.dport if flow.dport is not none else "—" }}</td>
+          <td class="px-2 py-1">{{ flow.action }}</td>
+          <td class="px-2 py-1 text-right">{{ flow.count }}</td>
+          <td class="px-2 py-1">{{ flow.iface }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+
+  {% set deep = inc.deep %}
+  {% if deep %}
+  <div class="bg-purple-50 border border-purple-200 rounded-lg p-3 space-y-2">
+    <h4 class="font-semibold text-purple-900">Deep analysis (Stage 2B)</h4>
+    {% if deep.root_cause %}<p><span class="font-medium">Root cause:</span> {{ deep.root_cause }}</p>{% endif %}
+    <p>
+      <span class="font-medium">Attack stage:</span> {{ deep.attack_stage or "unknown" }}
+      · <span class="font-medium">False-positive likelihood:</span> {{ deep.false_positive_likelihood or "n/a" }}
+    </p>
+    {% if deep.affected_assets %}
+    <p><span class="font-medium">Affected assets:</span> {{ deep.affected_assets|join(", ") }}</p>
+    {% endif %}
+    {% if deep.evidence %}
+    <div>
+      <p class="font-medium">Evidence</p>
+      <ul class="list-disc pl-5">{% for item in deep.evidence %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+    {% endif %}
+    {% if deep.risk %}<p><span class="font-medium">Risk:</span> {{ deep.risk }}</p>{% endif %}
+    {% if deep.manual_remediation %}
+    <div>
+      <p class="font-medium">Manual remediation (read-only advisor — apply these yourself)</p>
+      <ol class="list-decimal pl-5 space-y-1">
+        {% for step in deep.manual_remediation %}
+        <li><span class="font-mono text-xs bg-white border border-purple-200 rounded px-1">{{ step.where }}</span> — {{ step.action }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  <div class="flex flex-wrap items-center gap-2">
+    <button hx-post="/partials/incidents/{{ inc.id }}/deep"
+            hx-target="#incident-detail-{{ inc.id }}" hx-swap="outerHTML"
+            hx-indicator="#deep-spin-{{ inc.id }}" hx-disabled-elt="this"
+            {% if inc.busy or inc.deep %}disabled{% endif %}
+            {% if inc.deep %}title="A deep-dive report already exists"{% elif inc.busy %}title="Analysis is already running"{% endif %}
+            class="px-3 py-1.5 rounded bg-purple-600 text-white text-xs font-semibold hover:bg-purple-700 disabled:opacity-50 disabled:cursor-not-allowed">
+      Deep Dive
+    </button>
+    {% if inc.severity == "unknown" %}
+    {# §15: Lemonade was down when this incident was stored — retry Stage 2A
+       on the stored window digest (same HTMX pattern as Deep Dive). #}
+    <button hx-post="/partials/incidents/{{ inc.id }}/reevaluate"
+            hx-target="#incident-detail-{{ inc.id }}" hx-swap="outerHTML"
+            hx-indicator="#reeval-spin-{{ inc.id }}" hx-disabled-elt="this"
+            {% if inc.busy %}disabled title="Analysis is already running"{% endif %}
+            class="px-3 py-1.5 rounded bg-blue-600 text-white text-xs font-semibold hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed">
+      Re-evaluate
+    </button>
+    {% endif %}
+    {% if inc.busy %}
+    <span id="{{ 'reeval-spin-' ~ inc.id if inc.busy == 'reevaluate' else 'deep-spin-' ~ inc.id }}"
+          class="inline-flex items-center gap-1 text-xs text-slate-600">
+      <span class="inline-block w-3.5 h-3.5 border-2 border-purple-600 border-t-transparent rounded-full animate-spin shrink-0" aria-hidden="true"></span>
+      analysing…
+    </span>
+    {% else %}
+    <span id="deep-spin-{{ inc.id }}" class="htmx-indicator inline-flex items-center gap-1 text-xs text-slate-500">
+      <span class="inline-block w-3.5 h-3.5 border-2 border-purple-600 border-t-transparent rounded-full animate-spin shrink-0" aria-hidden="true"></span>
+      analysing…
+    </span>
+    {% if inc.severity == "unknown" %}
+    <span id="reeval-spin-{{ inc.id }}" class="htmx-indicator inline-flex items-center gap-1 text-xs text-slate-500">
+      <span class="inline-block w-3.5 h-3.5 border-2 border-blue-600 border-t-transparent rounded-full animate-spin shrink-0" aria-hidden="true"></span>
+      re-evaluating…
+    </span>
+    {% endif %}
+    {% endif %}
+    <button hx-post="/partials/incidents/{{ inc.id }}/dismiss"
+            hx-target="#incident-feed" hx-swap="innerHTML"
+            hx-include="#incident-controls"
+            hx-confirm="Delete this incident? It is removed permanently."
+            data-clear-open
+            {% if inc.busy %}disabled title="Cannot dismiss while analysis is running"{% endif %}
+            class="ml-auto px-3 py-1.5 rounded border border-red-300 text-red-700 text-xs font-semibold hover:bg-red-50 disabled:opacity-50 disabled:cursor-not-allowed">
+      Dismiss
+    </button>
+  </div>
+</div>

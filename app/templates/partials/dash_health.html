@@ -1,0 +1,37 @@
+<section id="dash-health-card" hx-get="/partials/dashboard/health" hx-trigger="every 5s"
+         hx-swap="outerHTML"
+         class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+  <h2 class="font-semibold text-slate-900">Health &amp; cost</h2>
+  <p class="text-sm text-slate-600">
+    {% if health.connection %}
+    Connection check: {{ health.connection.ok|default(0) }} ok /
+    {{ health.connection.warn|default(0) }} warn /
+    {{ health.connection.fail|default(0) }} fail
+    <span class="text-xs text-slate-500">({{ health.connection.ts|reltime }})</span>
+    {% else %}
+    Connection check has not been run yet
+    {% endif %}
+    — <a href="/settings#connection-check" class="text-blue-700 underline">Settings → Connection check</a>
+  </p>
+  {% for bar in health.bars %}
+  <div>
+    <div class="flex justify-between text-xs text-slate-600">
+      <span>{{ bar.label }}</span>
+      <span>{{ bar.value if bar.value is not none else "n/a" }} / {{ bar.cap if bar.cap is not none else "n/a" }}</span>
+    </div>
+    <div class="h-2 bg-slate-200 rounded">
+      <div class="h-2 rounded {{ bar.color }}" style="width: {{ bar.width }}%"></div>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="text-sm text-slate-600 space-y-0.5">
+    <p class="text-xs uppercase tracking-wide text-slate-500">Median latency (24 h)</p>
+    {% for alias, ms in health.median_latency_ms.items() %}
+    <p class="flex justify-between gap-2"><span class="font-mono text-xs">{{ alias }}</span>
+      <span>{% if ms is not none %}{{ "%.0f"|format(ms) }} ms{% else %}no calls{% endif %}</span></p>
+    {% endfor %}
+  </div>
+  <p class="text-sm text-slate-600">Discord this session:
+    <span class="font-semibold text-slate-800">{{ health.discord.sent }}</span> sent ·
+    <span class="font-semibold text-slate-800">{{ health.discord.suppressed }}</span> suppressed</p>
+</section>

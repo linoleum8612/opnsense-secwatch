@@ -1,0 +1,41 @@
+{# Severity pills: color is ALWAYS paired with the severity text. #}
+{% macro severity_pill(sev) -%}
+{%- set s = sev if sev in ["benign", "low", "medium", "high", "critical"] else "unknown" -%}
+{%- set cls = {
+  "benign": "bg-gray-100 text-gray-700 border-gray-300",
+  "low": "bg-blue-100 text-blue-800 border-blue-300",
+  "medium": "bg-amber-100 text-amber-800 border-amber-300",
+  "high": "bg-orange-100 text-orange-800 border-orange-300",
+  "critical": "bg-red-100 text-red-800 border-red-300",
+  "unknown": "bg-white text-gray-500 border-gray-400 border-dashed"
+}[s] -%}
+{%- set label = "model unavailable" if s == "unknown" else s -%}
+<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold border {{ cls }}"{% if s == "unknown" %} title="The model did not respond; Stage 1 flags are shown. Use Re-evaluate."{% endif %}>{{ label }}</span>
+{%- endmacro %}
+
+{% macro chip(text) -%}
+<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-300 text-xs">{{ text }}</span>
+{%- endmacro %}
+
+{# Expand/collapse affordance: put FIRST inside <summary>; the chevron rotates
+   via base.html's `details[open] > summary .chevron` rule (pure CSS, no JS).
+   Inline SVG needs no xmlns in HTML5 (and keeps the CDN allowlist clean). #}
+{% macro chevron() -%}
+<svg class="chevron shrink-0 text-slate-500" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
+
+{% macro confidence_pill(value) -%}
+{%- if value is number and value is not boolean -%}
+  {%- set pct = (value * 100) | round | int -%}
+  {%- if pct >= 80 -%}
+    {%- set cls = "bg-emerald-100 text-emerald-900 border-emerald-300" -%}
+  {%- elif pct >= 50 -%}
+    {%- set cls = "bg-amber-100 text-amber-900 border-amber-300" -%}
+  {%- else -%}
+    {%- set cls = "bg-red-100 text-red-900 border-red-300" -%}
+  {%- endif -%}
+  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-bold border {{ cls }}" title="Confidence">{{ pct }}%</span>
+{%- else -%}
+  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-bold border bg-slate-100 text-slate-600 border-slate-300" title="Confidence">—</span>
+{%- endif -%}
+{%- endmacro %}

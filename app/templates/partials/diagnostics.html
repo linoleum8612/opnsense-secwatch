@@ -1,0 +1,48 @@
+{# Connection check results. Status is ALWAYS icon + text (never colour only).
+   detail/hint are untrusted text — autoescape is on, never |safe.
+   §15 mobile: below sm each check stacks — label + status on the first line,
+   detail/hint as full-width paragraphs beneath (no horizontal scrolling). #}
+<div id="{{ 'llm-results' if smoke else 'diagnostics-results' }}"
+     class="space-y-3" aria-live="polite">
+  <p class="text-sm font-semibold text-slate-800">
+    {{ summary.ok }} ok · {{ summary.warn }} warnings · {{ summary.fail }} failed
+    {%- if summary.skipped %} · {{ summary.skipped }} skipped{% endif %}
+  </p>
+  {% if smoke %}
+  <p class="text-xs text-slate-500">One tiny JSON call per alias — real tokens were spent.</p>
+  {% endif %}
+  {% for group in groups %}
+  <div>
+    <h3 class="text-xs uppercase tracking-wide text-slate-500 mb-1">{{ group.name }}</h3>
+    <div class="border border-slate-200 rounded-lg bg-white">
+      <table class="w-full text-sm block sm:table">
+        <caption class="sr-only">{{ group.name }} checks</caption>
+        <tbody class="block sm:table-row-group">
+          {% for check in group.checks %}
+          <tr class="flex flex-wrap sm:table-row border-t border-slate-200 first:border-t-0 align-top">
+            <th scope="row" class="text-left px-3 py-2 font-medium text-slate-900 sm:whitespace-nowrap">{{ check.label }}</th>
+            <td class="px-3 py-2 ml-auto sm:ml-0 whitespace-nowrap sm:table-cell">
+              {% if check.status == "ok" %}
+              <span class="text-green-800"><span aria-hidden="true">✓</span> ok</span>
+              {% elif check.status == "warn" %}
+              <span class="text-amber-800"><span aria-hidden="true">⚠</span> warning</span>
+              {% elif check.status == "fail" %}
+              <span class="text-red-700 font-semibold"><span aria-hidden="true">✗</span> failed</span>
+              {% else %}
+              <span class="text-slate-500"><span aria-hidden="true">–</span> skipped</span>
+              {% endif %}
+            </td>
+            <td class="w-full sm:w-auto px-3 pb-2 sm:py-2 text-slate-700 break-words">{{ check.detail }}</td>
+          </tr>
+          {% if check.hint and check.status in ["fail", "warn"] %}
+          <tr class="block sm:table-row border-t border-slate-100 bg-slate-50">
+            <td colspan="3" class="block sm:table-cell px-3 py-1.5 text-xs text-slate-600 break-words">→ {{ check.hint }}</td>
+          </tr>
+          {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+</div>

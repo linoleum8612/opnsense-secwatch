@@ -1,0 +1,21 @@
+# Never ship secrets or local state into the build context/image.
+.env
+*.db
+data/
+.git/
+.gitignore
+.github/
+.venv/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+*.pyc
+docs/
+tests/
+scripts/
+Dockerfile
+docker-compose*.yml
+.dockerignore
+README.md
+LICENSE
+requirements-dev.txt

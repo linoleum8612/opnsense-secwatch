@@ -1,0 +1,16 @@
+{
+  "aliases": [
+    {
+      "alias": "opnsense-deep",
+      "downloaded": false,
+      "recipe": "cloud",
+      "target": "examplecloud.glm-5p3"
+    },
+    {
+      "alias": "opnsense-fast",
+      "downloaded": false,
+      "recipe": "cloud",
+      "target": "examplecloud.deepseek-v4p1-flash"
+    }
+  ]
+}

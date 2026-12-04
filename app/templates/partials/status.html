@@ -1,0 +1,27 @@
+<div class="bg-white border border-slate-200 rounded-lg px-4 py-2 text-xs text-slate-600 flex flex-wrap gap-x-5 gap-y-1 items-center">
+  <span>condense mode: <span class="font-semibold text-slate-800">{{ condense_mode }}</span></span>
+  {% if condense_mode == "window" %}
+  <span>window {{ window_sec }}s · poll {{ poll_sec }}s</span>
+  {% else %}
+  <span>sample {{ sample_duration_sec }}s every {{ sample_interval_sec }}s · poll {{ poll_sec }}s</span>
+  {% endif %}
+  <span>windows processed: {{ monitor.windows_processed }}</span>
+  <span>last window: {{ monitor.last_window_at|reltime }}</span>
+  {% if monitor.running %}
+  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-green-500 inline-block"></span>monitor running</span>
+  {% elif monitor.disabled_reason %}
+  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-gray-400 inline-block"></span>monitor cannot start: {{ monitor.disabled_reason }}</span>
+  {% else %}
+  <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-gray-400 inline-block"></span>monitor stopped — press Start monitoring on the <a href="/" class="underline">Dashboard</a></span>
+  {% endif %}
+  {% if monitor.last_error_class %}
+  <span class="text-red-700">last error: {{ monitor.last_error_class }}</span>
+  {% endif %}
+</div>
+<div id="budget-banner" hx-swap-oob="true" aria-live="polite">
+  {% if budget_exhausted %}
+  <div class="bg-red-600 text-white border border-red-800 rounded-lg px-4 py-2 text-sm font-semibold">
+    LLM budget reached — AI evaluation paused; incidents continue as <code>unknown</code> with Stage 1 flags
+  </div>
+  {% endif %}
+</div>

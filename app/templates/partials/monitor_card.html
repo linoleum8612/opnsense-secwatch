@@ -1,0 +1,40 @@
+<section id="monitor-card" hx-get="/partials/dashboard/monitor" hx-trigger="every 5s"
+         hx-swap="outerHTML" aria-live="polite"
+         class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+  <div class="flex flex-wrap items-center gap-3">
+    <h2 class="font-semibold text-slate-900">Monitor</h2>
+    {% if monitor.state == "running" %}
+    <span class="px-2 py-0.5 rounded-full text-xs font-semibold border bg-green-100 text-green-800 border-green-300">Running</span>
+    {% elif monitor.state == "cannot_start" %}
+    <span class="px-2 py-0.5 rounded-full text-xs font-semibold border bg-red-100 text-red-800 border-red-300">Cannot start: {{ monitor.disabled_reason }}</span>
+    {% else %}
+    <span class="px-2 py-0.5 rounded-full text-xs font-semibold border bg-gray-100 text-gray-700 border-gray-300">Stopped</span>
+    {% endif %}
+    {% if monitor.state == "running" %}
+    <button hx-post="/partials/monitor/stop" hx-target="#monitor-card" hx-swap="outerHTML"
+            hx-disabled-elt="this"
+            class="ml-auto px-4 py-2 rounded bg-red-600 text-white text-sm font-semibold hover:bg-red-700 disabled:opacity-50">
+      Stop monitoring</button>
+    {% else %}
+    <button hx-post="/partials/monitor/start" hx-target="#monitor-card" hx-swap="outerHTML"
+            hx-disabled-elt="this"
+            class="ml-auto px-4 py-2 rounded bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 disabled:opacity-50">
+      Start monitoring</button>
+    {% endif %}
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-1 text-sm text-slate-600">
+    {% if monitor.state == "running" %}
+    <p>Session started: <span class="text-slate-800">{{ monitor.started_at|dt }}</span></p>
+    <p>Uptime: <span class="text-slate-800">{{ monitor.uptime_sec|duration }}</span></p>
+    {% elif last_session %}
+    <p class="sm:col-span-2">Last session: <span class="text-slate-800">{{ last_session.started_at|dt }} – {{ last_session.ended_at|dt }}</span></p>
+    {% else %}
+    <p class="sm:col-span-2">No monitoring session yet.</p>
+    {% endif %}
+    <p>Last poll: <span class="text-slate-800">{{ monitor.last_poll_at|reltime }}</span></p>
+    <p>Windows processed: <span class="text-slate-800">{{ monitor.windows_processed }}</span></p>
+  </div>
+  {% if monitor.last_error %}
+  <p class="text-sm text-red-700">Last error: {{ monitor.last_error }} — retrying with backoff.</p>
+  {% endif %}
+</section>

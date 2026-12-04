@@ -1,0 +1,67 @@
+{% import "_macros.html" as m %}
+<div id="audit-history" {% if oob %}hx-swap-oob="true"{% endif %}
+     class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+  <h2 class="font-semibold text-slate-900">Audit history</h2>
+  {% if audits %}
+  <div class="overflow-x-auto">
+    {# §15: smaller text below sm so the key columns wrap instead of clipping. #}
+    <table class="w-full text-xs sm:text-sm">
+      <thead class="text-xs text-slate-500">
+        <tr>
+          <th class="px-2 py-1 text-left">ID</th>
+          <th class="px-2 py-1 text-left">Time</th>
+          <th class="px-2 py-1 text-left">Kind</th>
+          <th class="px-2 py-1 text-left">Label</th>
+          <th class="px-2 py-1 text-left">Overall risk</th>
+          <th class="px-2 py-1 text-right">#Findings</th>
+          <th class="px-2 py-1 text-right">#Critical+High</th>
+          <th class="px-2 py-1"></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for a in audits %}
+        <tr class="border-t border-slate-200">
+          <td class="px-2 py-1">{{ a.id }}</td>
+          <td class="px-2 py-1 text-xs">{{ a.created_at|dt }}</td>
+          <td class="px-2 py-1">{{ a.kind }}</td>
+          <td class="px-2 py-1">{{ a.label or "—" }}</td>
+          <td class="px-2 py-1">{{ m.severity_pill(a.overall_risk) }}</td>
+          <td class="px-2 py-1 text-right">{{ a.n_findings }}</td>
+          <td class="px-2 py-1 text-right">{{ a.n_major }}</td>
+          <td class="px-2 py-1 text-right whitespace-nowrap">
+            <button hx-get="/partials/audit/{{ a.id }}" hx-target="#audit-result"
+                    class="px-2 py-1 rounded border border-slate-300 text-xs hover:bg-slate-100">Load</button>
+            <button hx-post="/partials/audit/{{ a.id }}/delete"
+                    hx-target="#audit-history" hx-swap="outerHTML"
+                    hx-confirm="Delete audit #{{ a.id }}? This cannot be undone."
+                    hx-include="#audit-result input[name='loaded']"
+                    class="px-2 py-1 rounded border border-red-300 text-red-700 text-xs hover:bg-red-50">Delete</button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <form class="flex flex-wrap items-center gap-3 text-sm" hx-get="/partials/audit/diff" hx-target="#audit-diff">
+    <label class="flex items-center gap-1">Older
+      <select id="compare-a" name="a" class="border border-slate-300 rounded px-2 py-1 bg-white">
+        {% for a in audits %}
+        <option value="{{ a.id }}" {% if a.id == compare_a %}selected{% endif %}>#{{ a.id }}{% if a.label %} ({{ a.label }}){% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label class="flex items-center gap-1">Newer
+      <select id="compare-b" name="b" class="border border-slate-300 rounded px-2 py-1 bg-white">
+        {% for a in audits %}
+        <option value="{{ a.id }}" {% if a.id == compare_b %}selected{% endif %}>#{{ a.id }}{% if a.label %} ({{ a.label }}){% endif %}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <button type="submit" class="px-3 py-1.5 rounded bg-slate-700 text-white text-xs font-semibold hover:bg-slate-800">Compare</button>
+  </form>
+  {% else %}
+  <p class="text-sm text-slate-500">No audits yet.</p>
+  {% endif %}
+</div>
+{% if clear_result %}<div id="audit-result" hx-swap-oob="true"></div>{% endif %}
+{% if oob_run %}{% with oob=True %}{% include "partials/audit_run.html" %}{% endwith %}{% endif %}

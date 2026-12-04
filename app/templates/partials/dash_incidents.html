@@ -1,0 +1,38 @@
+{% import "_macros.html" as m %}
+<section id="dash-incidents-card" hx-get="/partials/dashboard/incidents" hx-trigger="every 5s"
+         hx-swap="outerHTML"
+         class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+  <div class="flex flex-wrap items-center gap-3">
+    <h2 class="font-semibold text-slate-900">Incidents <span class="text-sm font-normal text-slate-500">(this session)</span></h2>
+    <a href="/incidents" class="ml-auto text-sm text-blue-700 underline">All incidents</a>
+  </div>
+  <div class="flex flex-wrap gap-2 text-xs">
+    {% for sev in ["critical", "high", "medium", "low", "info", "benign"] %}
+    <span class="inline-flex items-center gap-1">{{ m.severity_pill(sev) }}
+      <span class="font-semibold text-slate-800">{{ inc_card.counts[sev] }}</span></span>
+    {% endfor %}
+    <a href="/incidents?severity=unknown" class="inline-flex items-center gap-1 hover:underline"
+       title="LLM evaluation failed for these incidents — open them and press Re-evaluate">
+      {{ m.severity_pill("unknown") }}
+      <span class="font-semibold text-slate-800">{{ inc_card.counts.unknown }}</span>
+      <span class="text-slate-500">needs re-evaluation</span>
+    </a>
+  </div>
+  {% if inc_card.top %}
+  <ul class="divide-y divide-slate-100 text-sm">
+    {% for inc in inc_card.top %}
+    <li class="py-1.5 flex flex-wrap items-center gap-2">
+      {{ m.severity_pill(inc.severity) }}
+      <a href="/incidents?open={{ inc.id }}" class="font-medium text-slate-900 hover:underline">{{ inc.title or ("incident " ~ inc.id) }}</a>
+      <span class="font-mono text-xs">{{ inc.src_ip or "—" }}</span>
+      <span class="ml-auto text-xs text-slate-500">{{ inc.created_at|reltime }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="text-sm text-slate-500">No incidents in this session.</p>
+  {% if not monitor.running and not has_sessions %}
+  <p class="text-sm text-slate-500">Press <span class="font-semibold">Start monitoring</span> above to begin.</p>
+  {% endif %}
+  {% endif %}
+</section>

@@ -1,0 +1,84 @@
+{% import "_macros.html" as m %}
+{% if diff_error %}
+<div class="bg-yellow-50 border border-yellow-400 text-yellow-800 rounded-lg px-4 py-3 text-sm">{{ diff_error }}</div>
+{% else %}
+{% set d = result.diff or {} %}
+<div class="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
+  <div class="flex flex-wrap items-center gap-3">
+    <h2 class="font-semibold text-slate-900">Diff: audit #{{ result.a_id }} → #{{ result.b_id }}</h2>
+    {% if result.narration_json and result.narration_json.security_impact %}
+    {% set impact = result.narration_json.security_impact %}
+    {% set impact_cls = {"improved": "bg-green-100 text-green-800 border-green-300",
+                         "worsened": "bg-red-100 text-red-800 border-red-300",
+                         "mixed": "bg-amber-100 text-amber-800 border-amber-300",
+                         "neutral": "bg-gray-100 text-gray-700 border-gray-300"}[impact] %}
+    <span class="px-2 py-0.5 rounded-full text-xs font-semibold border {{ impact_cls }}">security impact: {{ impact }}</span>
+    {% endif %}
+  </div>
+  <p class="text-sm">{{ result.narration }}</p>
+
+  {% for section, key in [("rules", "ref"), ("aliases", "name"), ("interfaces", "id")] %}
+  {% set sec = d[section] or {} %}
+  {% if sec.added or sec.removed or sec.changed %}
+  <div>
+    <h3 class="font-medium text-sm capitalize">{{ section }}</h3>
+    <ul class="text-sm space-y-0.5">
+      {% for item in sec.added or [] %}
+      <li class="text-green-700">added: <span class="font-mono text-xs">{{ item[key] }}</span>{% if item.descr %} — {{ item.descr }}{% endif %}</li>
+      {% endfor %}
+      {% for item in sec.removed or [] %}
+      <li class="text-red-700">removed: <span class="font-mono text-xs">{{ item[key] }}</span>{% if item.descr %} — {{ item.descr }}{% endif %}</li>
+      {% endfor %}
+      {% for change in sec.changed or [] %}
+      <li class="text-amber-700">changed: <span class="font-mono text-xs">{{ change.key }}</span> —
+        {% for name, fc in (change.fields or {}).items() %}{{ name }}: {{ fc.old }} → {{ fc.new }}{% if not loop.last %}; {% endif %}{% endfor %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  {% endfor %}
+
+  {% if d.services %}
+  <div>
+    <h3 class="font-medium text-sm">Services</h3>
+    <ul class="text-sm">
+      {% for name, fc in d.services.items() %}
+      <li>{{ name }}: {{ fc.old }} → {{ fc.new }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if d.firmware %}
+  <div>
+    <h3 class="font-medium text-sm">Firmware</h3>
+    <p class="text-sm">{{ d.firmware.old }} → {{ d.firmware.new }}</p>
+  </div>
+  {% endif %}
+
+  {% set fd = d.findings or {} %}
+  <div class="grid sm:grid-cols-2 gap-3">
+    <div>
+      <h3 class="font-medium text-sm">New findings ({{ (fd.added or [])|length }})</h3>
+      <ul class="text-sm space-y-1">
+        {% for f in fd.added or [] %}
+        <li class="flex items-center gap-2">{{ m.severity_pill(f.severity) }} {{ f.title }}</li>
+        {% else %}
+        <li class="text-slate-500">none</li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div>
+      <h3 class="font-medium text-sm">Resolved findings ({{ (fd.resolved or [])|length }})</h3>
+      <ul class="text-sm space-y-1">
+        {% for f in fd.resolved or [] %}
+        <li class="flex items-center gap-2">{{ m.severity_pill(f.severity) }} {{ f.title }}</li>
+        {% else %}
+        <li class="text-slate-500">none</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</div>
+{% endif %}
