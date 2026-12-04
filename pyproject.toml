@@ -1,6 +1,6 @@
 [project]
 name = "opnsense-secwatch"
-version = "0.1.0"
+version = "1.0.0"
 description = "Read-only AI security monitoring and config auditing for OPNsense, powered by Lemonade Server"
 requires-python = ">=3.12"
 # Loose lower bounds on purpose: requirements.txt carries the exact, verified

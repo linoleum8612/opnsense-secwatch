@@ -49,7 +49,7 @@ from app.security import (
 
 logger = logging.getLogger(__name__)
 
-VERSION = "0.1.0"  # keep in sync with pyproject.toml
+VERSION = "1.0.0"  # keep in sync with pyproject.toml
 
 LOG_FORMAT = "%(asctime)s %(levelname)s %(name)s: %(message)s"
 RETENTION_INTERVAL_SEC = 6 * 3600  # §14: once at startup, then every 6 h
